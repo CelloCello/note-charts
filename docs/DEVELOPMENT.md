@@ -1,0 +1,41 @@
+# 開發與驗證
+
+## 本機建置
+
+建議用 Node.js 22 LTS（至少 22.14）與 npm。從儲存庫根目錄執行下列指令。
+
+```sh
+npm ci
+npm run package
+```
+
+| 指令 | 用途 |
+| --- | --- |
+| `npm run dev` | 開發時監看檔案，產生含 inline source map 的根目錄 main.js |
+| `npm run format` | 格式化程式、測試、腳本和樣式 |
+| `npm test` | 執行 Vitest 解析測試及 jsdom 渲染測試 |
+| `npm run check` | ESLint、格式檢查、測試、TypeScript 型別檢查、正式建置 |
+| `npm run package` | 執行全部檢查，再將安裝檔及 ZIP 輸出至 dist/ |
+
+開發監看與正式建置會寫到同一個 main.js，打包前請停止監看。套件不自動部署。請把建置好的三個檔案複製到獨立測試 Vault 的設定目錄下 `plugins/note-charts/`，重新載入外掛。測試用筆記可複製 [practice.md](../examples/practice.md)。
+
+## 設計
+
+- `src/model.ts` 純函式解析表格、驗證結構和數值。資料不符合規約時傳回 null，避免以零替代缺值。
+- `src/render.ts` 用目前視窗的 Document 建立 SVG 與 HTML。標籤透過 textContent 輸出，無需外部繪圖服務。
+- `src/callouts.ts` 針對指定 Callout 找到單一表格。圖表完成後才隱藏原表，按鈕可切換。重複呼叫不插入第二張圖，清理時恢復表格。
+- `src/main.ts` 註冊 Markdown 後處理器，並在 Live Preview 編輯器建立與 viewport 變動時，於下一個 animation frame 補查已存在的 Callout。這涵蓋先建立編輯器、後載入外掛的順序。卸載時取消待執行的工作並清理圖表。
+- 建置保留 Obsidian 和 CodeMirror 為宿主提供的模組。執行時無檔案寫入、遙測、網路請求、外部 AI 依賴或金鑰。
+
+整合依賴 Obsidian 渲染後的 `.callout`、`.callout-content`、`data-callout` 與 table 結構。Obsidian 升級時需重新實測。開發型別版本與最低執行版本分開管理。
+
+## 整合測試清單
+
+1. 在隔離 Vault 先開範例，停用外掛時確認三張表可讀。再啟用外掛，檢查先載入筆記的情境。
+2. 反覆切換 Reading View 和 Live Preview，捲動讓各圖進出畫面，確認每種圖剛好一張。切至 Source mode 檢查原始碼。
+3. 在 Live Preview 將 W8 口說由 30 改成 65，游標移出後看圖例，再將數值還原為 30。
+4. 在兩個檢視中逐一展開、收合原表。停用後檢查沒有隱藏表格或殘留按鈕，再啟用並重開測試庫。
+5. 檢查淺色、深色、窄欄與浮動視窗。在 iOS 和 Android 實機驗證點選資料、垂直捲動、旋轉及文字縮放。
+6. 對照測試前後的 Markdown，確認外掛未改寫原文。不得將 Vault、個人資料或裝置設定提交到版本庫。
+
+0.2.0 在 macOS Obsidian 1.15.0 的 ChartLab 完成六輪兩種檢視切換、捲動、數值更新、表格切換、重載及停用後再啟用。測試前後原文一致。參考[閱讀畫面](reading.png)和[編輯畫面](live-preview.png)。Source mode、跨視窗、各種主題與手機實機仍需另驗。CI 只涵蓋自動化檢查和打包。

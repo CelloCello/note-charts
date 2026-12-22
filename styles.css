@@ -19,6 +19,7 @@
 .nc-ready > .callout-title .callout-icon {
   display: none;
 }
+.nc-ready .nc-chart[hidden],
 .nc-ready table[hidden] {
   display: none !important;
 }
@@ -92,7 +93,8 @@
 }
 .nc-bar {
   display: grid;
-  grid-template-columns: 20% 1fr 42px;
+  overflow-wrap: anywhere;
+  grid-template-columns: minmax(20%, 32%) 1fr minmax(32px, auto);
   align-items: center;
   gap: 12px;
   margin: 13px 0;
@@ -142,5 +144,466 @@
   }
   .nc-list b {
     font-size: 12px;
+  }
+}
+.nc-ready {
+  --nc-muted: var(--text-muted);
+  --nc-green: #167b68;
+  --nc-soft: var(--background-secondary);
+  --nc-rule: var(--background-modifier-border);
+  overflow-wrap: anywhere;
+}
+.theme-dark .nc-ready {
+  --nc-green: #65cdb4;
+}
+.nc-ready > .callout-content {
+  padding: 0;
+}
+.nc-chart .nc-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--nc-border);
+  margin-top: 12px;
+}
+.nc-chart .nc-actions button.nc-toggle {
+  margin: 0;
+  border: 0;
+  flex: 1;
+  width: auto;
+  padding: 11px 0 5px;
+}
+.nc-chart button.nc-switch {
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 9px;
+  border: 1px solid var(--nc-border);
+  box-shadow: none;
+  font-size: 12px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.nc-chart button.nc-switch:hover {
+  background: var(--nc-soft);
+  color: var(--text-normal);
+}
+.nc-ready .nc-bar b {
+  text-align: end;
+}
+.nc-ready .nc-key {
+  min-width: 0;
+}
+.nc-ready .nc-key b {
+  flex-shrink: 0;
+}
+.nc-ready .nc-list .nc-key {
+  flex-wrap: wrap;
+}
+
+/* Text components use the note's own margins and surface. */
+.callout.nc-ready:is(
+    [data-callout="steps"],
+    [data-callout="timeline"],
+    [data-callout="cards"],
+    [data-callout="compare"]
+  ) {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 10px 0;
+}
+.nc-ready:is(
+    [data-callout="steps"],
+    [data-callout="timeline"],
+    [data-callout="cards"],
+    [data-callout="compare"]
+  )
+  > .callout-title {
+  font-size: 1.15em;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+.nc-ready :is(.nc-steps, .nc-timeline) > li {
+  color: color-mix(in srgb, var(--text-normal) 78%, var(--text-muted));
+}
+.nc-ready .nc-steps > li > strong:first-of-type {
+  letter-spacing: -0.01em;
+}
+.nc-ready .nc-chart button.nc-toggle {
+  border-radius: 0;
+}
+.nc-ready .nc-chart button.nc-toggle:focus-visible,
+.nc-ready .nc-chart button.nc-switch:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+}
+/* Render list layouts without losing links, formatting or task handlers. */
+.nc-ready .callout-content > :is(.nc-cards, .nc-steps, .nc-timeline) {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 6px;
+}
+.nc-ready :is(.nc-cards, .nc-steps, .nc-timeline) > li {
+  list-style: none;
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  font-size: 0.94em;
+}
+.nc-ready
+  :is(.nc-cards, .nc-timeline)
+  > li
+  > :is(.list-bullet, .list-collapse-indicator) {
+  display: none;
+}
+.nc-ready :is(.nc-cards, .nc-steps, .nc-timeline) > li > p {
+  margin: 0;
+}
+.nc-ready :is(.nc-cards, .nc-timeline, .nc-steps) > li > strong:first-of-type,
+.nc-ready
+  :is(.nc-cards, .nc-timeline, .nc-steps)
+  > li
+  > p:first-of-type
+  > strong:first-of-type {
+  display: block;
+  font-weight: 600;
+  font-size: 1.04em;
+  margin-bottom: 5px;
+  color: var(--text-normal);
+}
+.nc-ready .nc-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: 10px;
+}
+.nc-ready .nc-cards > li {
+  background: var(--nc-bg);
+  border: 1px solid var(--nc-border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 1.42em;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.nc-ready .nc-cards > li > strong:first-of-type,
+.nc-ready .nc-cards > li > p:first-of-type > strong:first-of-type {
+  font-size: 0.6em;
+  font-weight: 500;
+  color: var(--nc-muted);
+  margin-bottom: 6px;
+}
+.nc-ready .nc-cards > li > ul {
+  font-size: 0.6em;
+  font-weight: 400;
+  line-height: 1.55;
+  margin: 6px 0 0;
+  padding: 0;
+}
+.nc-ready .nc-cards > li > ul > li {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.nc-ready .nc-cards > li > ul > li > .list-bullet,
+.nc-ready .nc-cards > li > ul:before {
+  display: none;
+}
+.nc-ready .nc-steps {
+  counter-reset: nc-step;
+}
+.nc-ready .nc-steps > li {
+  counter-increment: nc-step;
+}
+.nc-ready :is(.nc-steps, .nc-timeline) > li {
+  padding-inline-start: 44px;
+  padding-bottom: 21px;
+}
+.nc-ready :is(.nc-steps, .nc-timeline) > li:last-child {
+  padding-bottom: 0;
+}
+.nc-ready .nc-steps > li:before {
+  content: counter(nc-step);
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--nc-soft);
+  color: var(--text-normal);
+}
+.nc-ready :is(.nc-steps, .nc-timeline) > li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 14px;
+  top: 35px;
+  bottom: 5px;
+  width: 1px;
+  background: var(--nc-rule);
+}
+.nc-ready .nc-timeline > li {
+  padding-inline-start: 28px;
+}
+.nc-ready .nc-timeline > li:before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 4px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  background: var(--nc-green);
+  border-radius: 50%;
+}
+.nc-ready .nc-timeline > li:not(:last-child):after {
+  inset-inline-start: 8px;
+  top: 20px;
+  bottom: -2px;
+}
+.nc-ready .nc-timeline > li > strong:first-of-type,
+.nc-ready .nc-timeline > li > p:first-of-type > strong:first-of-type {
+  color: var(--nc-green);
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+}
+@container (min-width:520px) {
+  .nc-ready[data-callout-metadata="horizontal"]
+    .nc-steps:not(:has(> li:nth-child(5))) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .nc-ready[data-callout-metadata="horizontal"]
+    .nc-steps:not(:has(> li:nth-child(5)))
+    > li {
+    padding: 43px 0 0;
+  }
+  .nc-ready[data-callout-metadata="horizontal"]
+    .nc-steps:not(:has(> li:nth-child(5)))
+    > li:not(:last-child):after {
+    inset-inline-start: 39px;
+    inset-inline-end: -9px;
+    width: auto;
+    top: 15px;
+    height: 1px;
+  }
+}
+.nc-meter {
+  margin: 4px 0 16px;
+  font-variant-numeric: tabular-nums;
+}
+.nc-meter-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.nc-metric {
+  margin-inline-end: auto;
+  font-size: 15px;
+  font-weight: 550;
+}
+.nc-amount {
+  color: var(--nc-muted);
+}
+.nc-percent {
+  text-align: end;
+  min-width: 3.25em;
+}
+.nc-rail {
+  height: 7px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--nc-border);
+}
+.nc-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: var(--nc-green);
+}
+.nc-ready[data-callout="progress"] .task-list-item {
+  margin-block: 5px;
+}
+.nc-ready[data-callout="progress"] .task-list-item-checkbox {
+  cursor: pointer;
+}
+
+/* Keep the original cells interactive even when comparison rows stack. */
+.nc-ready table.nc-compare {
+  display: block;
+  width: 100%;
+  margin: 12px 0 0;
+  white-space: normal;
+  font-size: 0.94em;
+}
+.nc-ready table.nc-compare :is(thead, tbody) {
+  display: block;
+  width: 100%;
+}
+.nc-ready table.nc-compare tr {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 22px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--nc-rule);
+  background: transparent;
+}
+.nc-ready table.nc-compare tr:has(> :nth-child(4)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.nc-ready table.nc-compare tr > :is(th, td) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+.nc-ready table.nc-compare tr > th:first-child {
+  display: none;
+}
+.nc-ready table.nc-compare tr > td:first-child {
+  grid-column: 1/-1;
+  color: var(--nc-muted);
+  font-size: 0.87em;
+  font-weight: 500;
+}
+.nc-compare tr > :nth-child(2) {
+  --nc-series: var(--nc-green);
+}
+.nc-compare tr > :nth-child(3) {
+  --nc-series: #8281dc;
+}
+.nc-compare tr > :nth-child(4) {
+  --nc-series: #d39339;
+}
+.nc-ready table.nc-compare tr > th:before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--nc-series);
+  margin-inline-end: 7px;
+}
+.nc-ready table.nc-compare tr > th:nth-child(3):before {
+  border-radius: 2px;
+}
+.nc-ready table.nc-compare tbody tr:last-child {
+  border: none;
+  padding-bottom: 2px;
+}
+.nc-ready[data-callout="compare"] .nc-chart {
+  padding-top: 0;
+}
+@container (max-width:490px) {
+  .nc-ready table.nc-compare thead {
+    display: none;
+  }
+  .nc-ready table.nc-compare tbody tr,
+  .nc-ready table.nc-compare tbody tr:has(> :nth-child(4)) {
+    display: block;
+    padding: 11px 0;
+  }
+  .nc-ready table.nc-compare tbody tr > td {
+    display: block;
+    margin: 5px 0;
+  }
+  .nc-ready table.nc-compare tbody tr > td:first-child {
+    font-size: 1em;
+    font-weight: 600;
+    color: var(--text-normal);
+  }
+  .nc-ready table.nc-compare tbody tr > td[data-nc-label] {
+    display: flow-root;
+    padding-inline-start: 35%;
+    min-height: 1.65em;
+  }
+  .nc-ready table.nc-compare tbody tr > td[data-nc-label]:before {
+    content: attr(data-nc-label);
+    float: inline-start;
+    margin-inline-start: -53.846%;
+    width: 47%;
+    font-weight: 550;
+    font-size: 0.94em;
+    padding-inline-start: 7px;
+    border-inline-start: 3px solid var(--nc-series);
+    box-sizing: border-box;
+  }
+  .nc-ready .nc-cards {
+    grid-template-columns: 1fr;
+  }
+  .nc-ready .nc-cards > li {
+    font-size: 1.14em;
+    padding: 10px 14px;
+  }
+  .nc-ready .nc-cards > li > strong:first-of-type {
+    float: inline-start;
+    margin: 3px 10px 0 0;
+    font-size: 0.8em;
+  }
+  .nc-ready .nc-cards > li > ul {
+    clear: both;
+    font-size: 0.76em;
+  }
+  .nc-ready .nc-figure .nc-area:not(.nc-donut) svg text {
+    font-size: 12px;
+  }
+}
+
+@media (pointer: coarse) {
+  .nc-chart :is(button.nc-toggle, button.nc-switch) {
+    min-height: 44px;
+  }
+}
+@keyframes nc-appear {
+  from {
+    opacity: 0.5;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes nc-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  body.nc-motion-enabled:not(.is-reduced-motion)
+    .nc-ready
+    :is(
+      .nc-cards > li,
+      .nc-steps > li,
+      .nc-timeline > li,
+      .nc-compare,
+      .nc-figure,
+      .nc-meter
+    ) {
+    animation: nc-appear 180ms ease-out;
+  }
+  body.nc-motion-enabled:not(.is-reduced-motion)
+    .nc-ready
+    :is(.nc-fill, .nc-bar i) {
+    transform-origin: left;
+    animation: nc-grow 270ms cubic-bezier(0.2, 0.7, 0.3, 1);
+    transition: width 220ms ease-out;
+  }
+  body.nc-motion-enabled:not(.is-reduced-motion) .nc-figure circle {
+    transition: r 110ms ease-out;
   }
 }

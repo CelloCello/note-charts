@@ -22,6 +22,7 @@ const options = {
   entryPoints: ["src/main.ts"],
   outfile: "main.js",
   bundle: true,
+  loader: { ".md": "text" },
   platform: "browser",
   format: "cjs",
   target: "es2020",

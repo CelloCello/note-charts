@@ -3,7 +3,7 @@
   "name": "Note Charts",
   "version": "0.1.0",
   "minAppVersion": "1.15.0",
-  "description": "Turn Markdown tables in callouts into line, bar and donut charts in Reading view and Live Preview.",
+  "description": "Turn Markdown tables and lists into charts, cards, steps, timelines, progress bars and comparisons in Reading view and Live Preview.",
   "author": "Sero",
   "isDesktopOnly": false
 }

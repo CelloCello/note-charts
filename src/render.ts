@@ -40,7 +40,7 @@ export function draw(
     "#b68383",
   ];
   const panel = doc.createElement("div");
-  panel.className = "nc-chart";
+  panel.className = "nc-figure";
 
   const area = add(panel, "div", "nc-area");
   function legend(p: HTMLElement, i: number, label: string, val: string) {
@@ -56,9 +56,10 @@ export function draw(
     const status = add(area, "div", "nc-live");
     const graph = svg(area, "svg", {
       role: "img",
-      "aria-label": title,
       viewBox: "0 0 352 175",
     });
+    // Obsidian's aria-label tooltip handler expects HTMLElement.isShown().
+    svg(graph, "title", {}, title);
     const unit = 10 ** Math.floor(Math.log10(max / 4));
     const step = Math.ceil(max / 4 / unit) * unit;
     const x = (i: number) => 34 + (i * 300) / (rows.length - 1),
@@ -165,8 +166,8 @@ export function draw(
     const g = svg(area, "svg", {
       viewBox: "0 0 160 160",
       role: "img",
-      "aria-label": title,
     });
+    svg(g, "title", {}, title);
     const list = add(area, "div", "nc-list");
     let start = 0;
     rows.forEach((r, i) => {
@@ -194,12 +195,21 @@ export function draw(
     );
     svg(g, "text", { x: 80, y: 105, "text-anchor": "middle" }, head[1]);
   } else {
-    add(area, "div", "nc-live", head[1]);
+    const multi = head.length > 2;
+    if (multi) {
+      const keys = add(area, "div", "nc-legend");
+      head.slice(1).forEach((name, j) => legend(keys, j, name, ""));
+    } else add(area, "div", "nc-live", head[1]);
     rows.forEach((r, i) => {
-      const row = add(area, "div", "nc-bar");
-      add(row, "span", "", r[0]);
-      add(add(row, "div"), "i").style.width = (num[i][0] / max) * 100 + "%";
-      add(row, "b", "", r[1]);
+      num[i].forEach((value, j) => {
+        const row = add(area, "div", "nc-bar");
+        const label = multi ? r[0] + " · " + head[j + 1] : r[0];
+        add(row, "span", "", label);
+        const bar = add(add(row, "div"), "i");
+        bar.style.width = (value / max) * 100 + "%";
+        if (multi) bar.style.backgroundColor = colors[j];
+        add(row, "b", "", r[j + 1]);
+      });
     });
   }
   return panel;

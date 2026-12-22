@@ -30,7 +30,8 @@ it("enhances once across postprocessing and repeated editor passes", () => {
 it("supports navigating line data by keyboard", () => {
   const [panel] = enhance(setup().root);
   const graph = panel.querySelector("svg")!;
-  expect(graph.getAttribute("aria-label")).toBe("Time");
+  expect(graph.querySelector("title")?.textContent).toBe("Time");
+  expect(graph.hasAttribute("aria-label")).toBe(false);
   for (const key of ["ArrowLeft", "ArrowLeft", "ArrowRight"]) {
     graph.dispatchEvent(new KeyboardEvent("keydown", { key }));
     expect(panel.querySelector(".nc-live")?.textContent).toBe(

@@ -1,7 +1,98 @@
 import { parseTable } from "./model";
 import { draw } from "./render";
-const selector =
-  '.callout:is([data-callout="line-chart"],[data-callout="bar-chart"],[data-callout="donut-chart"])';
+import { listView, comparison, goals, element } from "./components";
+import type { Dispose } from "./components";
+
+const types = [
+  "line-chart",
+  "bar-chart",
+  "donut-chart",
+  "cards",
+  "steps",
+  "timeline",
+  "progress",
+  "compare",
+];
+const selector = types
+  .map((t) => '.callout[data-callout="' + t + '"]')
+  .join(",");
+const disposers = new WeakMap<Element, Dispose>();
+
+function tableView(
+  panel: HTMLElement,
+  table: HTMLTableElement,
+  kind: string,
+  title: string,
+  zh: boolean,
+): Dispose | null {
+  const cells = Array.from(table.rows, (r) =>
+    Array.from(r.cells, (c) => c.textContent?.trim() ?? ""),
+  );
+  if (kind === "compare") return comparison(panel, table, cells, zh);
+  const controls = panel.ownerDocument.createElement("div");
+  controls.className = "nc-actions";
+  const button = element(controls, "button", "nc-toggle");
+  button.type = "button";
+  if (kind === "progress") {
+    if (!goals(panel, cells)) return null;
+  } else {
+    const chartKind = kind.split("-")[0];
+    if (chartKind !== "line" && chartKind !== "bar" && chartKind !== "donut")
+      return null;
+    const chart = parseTable(chartKind, cells);
+    if (!chart) return null;
+    const render = (bar: boolean) =>
+      draw(
+        panel.ownerDocument,
+        bar ? { ...chart, kind: "bar" } : chart,
+        title || chart.head.join(" / "),
+      );
+    let figure = render(false);
+    panel.append(figure);
+    // An explicit trend or share can also be inspected as bars. Avoid inferring
+    // an ordering or a common total from arbitrary categories in a bar chart.
+    if (chartKind !== "bar") {
+      let bars = false;
+      const switcher = element(controls, "button", "nc-switch");
+      switcher.type = "button";
+      const label = () => {
+        switcher.textContent = bars
+          ? zh
+            ? "返回原圖"
+            : "Original chart"
+          : zh
+            ? "橫條圖"
+            : "Bar chart";
+      };
+      label();
+      switcher.addEventListener("click", () => {
+        bars = !bars;
+        const next = render(bars);
+        figure.replaceWith(next);
+        figure = next;
+        label();
+      });
+    }
+  }
+  function show(open: boolean) {
+    table.hidden = !open;
+    button.textContent = zh
+      ? open
+        ? "收起資料表 ▴"
+        : "查看資料表 ▾"
+      : open
+        ? "Hide data ▴"
+        : "Show data ▾";
+    button.setAttribute("aria-expanded", String(open));
+  }
+  button.addEventListener("click", () => show(table.hidden));
+  panel.append(controls);
+  show(false);
+  return () => {
+    table.hidden = false;
+  };
+}
+
 export function enhance(root: HTMLElement) {
   const panels: HTMLElement[] = [];
   const calls = new Set(root.querySelectorAll<HTMLElement>(selector));
@@ -11,60 +102,45 @@ export function enhance(root: HTMLElement) {
     const body = call.querySelector<HTMLElement>(":scope > .callout-content");
     if (
       !body ||
-      body.querySelector(".nc-chart") ||
-      body.querySelectorAll("table").length !== 1
+      body.querySelector(":scope > .nc-chart") ||
+      body.querySelector(".callout")
     )
       continue;
-    const table = body.querySelector("table");
-    if (!table || table.closest(".callout") !== call || table.hidden) continue;
-    const kind = call.dataset.callout?.split("-")[0];
-    if (kind !== "line" && kind !== "bar" && kind !== "donut") continue;
-    const chart = parseTable(
-      kind,
-      Array.from(table.rows, (r) =>
-        Array.from(r.cells, (c) => c.textContent ?? ""),
-      ),
-    );
-    if (!chart) continue;
-    const title =
-      call.querySelector(".callout-title-inner")?.textContent ||
-      chart.head.join(" / ");
-    const panel = draw(body.ownerDocument, chart, title);
-    const button = body.ownerDocument.createElement("button");
-    button.type = "button";
-    button.className = "nc-toggle";
-    const zh =
-      body.ownerDocument.documentElement.lang.startsWith("zh") ||
-      (!body.ownerDocument.documentElement.lang &&
-        navigator.language.startsWith("zh"));
-    function show(open: boolean) {
-      if (!table) return;
-      table.hidden = !open;
-      button.textContent = zh
-        ? open
-          ? "收起資料表 ▴"
-          : "查看資料表 ▾"
-        : open
-          ? "Hide data ▴"
-          : "Show data ▾";
-      button.setAttribute("aria-expanded", String(open));
-    }
-    button.addEventListener("click", () => show(table.hidden));
-    panel.append(button);
-    body.prepend(panel);
-    show(false);
+    const type = call.dataset.callout!;
+    const doc = body.ownerDocument;
+    const zh = (
+      doc.documentElement.lang ||
+      doc.defaultView?.navigator.language ||
+      ""
+    ).startsWith("zh");
+    const panel = doc.createElement("div");
+    panel.className = "nc-chart";
+    const lists = body.querySelectorAll<HTMLElement>(":scope > ul,:scope > ol");
+    const tables = body.querySelectorAll<HTMLTableElement>("table");
+    let dispose: Dispose | null;
+    if (lists.length === 1 && (!tables.length || type === "steps")) {
+      dispose = listView(panel, lists[0], type, zh);
+    } else if (!lists.length && tables.length === 1 && !tables[0].hidden) {
+      const title =
+        call.querySelector(".callout-title-inner")?.textContent ?? "";
+      dispose = tableView(panel, tables[0], type, title, zh);
+    } else continue;
+    if (!dispose) continue;
+    if (type === "compare") body.append(panel);
+    else body.prepend(panel);
     call.classList.add("nc-ready");
+    disposers.set(panel, () => {
+      dispose();
+      call.classList.remove("nc-ready");
+      panel.remove();
+    });
     panels.push(panel);
   }
   return panels;
 }
 
-// An old render child may unload after the callout has been rebuilt.
 export function cleanup(panel: Element) {
-  const body = panel.parentElement;
-  if (!body) return;
-  panel.remove();
-  body.parentElement?.classList.remove("nc-ready");
-  const table = body.querySelector("table");
-  if (table) table.hidden = false;
+  const dispose = disposers.get(panel);
+  disposers.delete(panel);
+  dispose?.();
 }

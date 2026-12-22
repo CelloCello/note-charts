@@ -1,0 +1,35 @@
+import * as esbuild from "esbuild";
+import { readFileSync } from "node:fs";
+const json = (path) => JSON.parse(readFileSync(path, "utf8"));
+const { id, name, description, version, minAppVersion } = json("manifest.json");
+if (
+  id !== "note-charts" ||
+  !name ||
+  !description.endsWith(".") ||
+  description.length > 250 ||
+  !/^\d+\.\d+\.\d+$/.test(version) ||
+  version !== json("package.json").version ||
+  json("versions.json")[version] !== minAppVersion
+)
+  throw Error("Check manifest, package and versions.json");
+if (
+  process.env.GITHUB_REF_TYPE === "tag" &&
+  process.env.GITHUB_REF_NAME !== version
+)
+  throw Error("Git tag must equal manifest version");
+const watch = process.argv.includes("--watch");
+const options = {
+  entryPoints: ["src/main.ts"],
+  outfile: "main.js",
+  bundle: true,
+  platform: "browser",
+  format: "cjs",
+  target: "es2020",
+  external: ["obsidian", "@codemirror/*", "@lezer/*"],
+  sourcemap: watch ? "inline" : false,
+  logLevel: "info",
+};
+if (watch) {
+  const context = await esbuild.context(options);
+  await context.watch();
+} else await esbuild.build(options);

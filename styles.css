@@ -1,0 +1,146 @@
+.callout.nc-ready {
+  --nc-bg: var(--background-primary, #fff);
+  --nc-border: var(--background-modifier-border, #dee4e4);
+  background: var(--nc-bg);
+  color: var(--text-normal, #222);
+  border: 1px solid var(--nc-border);
+  padding: 18px 20px 12px;
+  border-radius: 16px;
+  mix-blend-mode: normal;
+  box-shadow: 0 2px 6px #19293a05;
+  container-type: inline-size;
+}
+.nc-ready > .callout-title {
+  font-weight: 600;
+  font-size: 1.03em;
+  color: inherit;
+  line-height: 1.55;
+}
+.nc-ready > .callout-title .callout-icon {
+  display: none;
+}
+.nc-ready table[hidden] {
+  display: none !important;
+}
+.nc-ready .callout-content {
+  overflow: auto;
+}
+.nc-chart {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  color: var(--text-normal, #222);
+  padding-top: 12px;
+}
+.nc-chart svg {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+}
+.nc-chart text {
+  fill: currentColor;
+  font: 10px system-ui;
+  opacity: 0.76;
+}
+.nc-chart .nc-total {
+  font: bold 32px system-ui;
+  opacity: 1;
+}
+.nc-legend {
+  display: flex;
+  gap: 4px 20px;
+  flex-wrap: wrap;
+}
+.nc-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+.nc-key i {
+  height: 10px;
+  width: 10px;
+  border-radius: 3px;
+  flex: none;
+}
+.nc-key b {
+  margin-left: auto;
+}
+.nc-live {
+  font-size: 13px;
+  color: var(--text-muted, #697271);
+  margin: 6px 0 2px;
+}
+.nc-donut {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8%;
+  padding: 6px 0;
+}
+.nc-donut svg {
+  width: 40%;
+  max-width: 190px;
+}
+.nc-list {
+  width: 48%;
+  max-width: 250px;
+}
+.nc-list .nc-key {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--nc-border);
+}
+.nc-bar {
+  display: grid;
+  grid-template-columns: 20% 1fr 42px;
+  align-items: center;
+  gap: 12px;
+  margin: 13px 0;
+}
+.nc-bar div {
+  background: var(--nc-border);
+  border-radius: 5px;
+}
+.nc-bar i {
+  display: block;
+  height: 18px;
+  background: #258774;
+  border-radius: 5px;
+}
+.nc-chart button.nc-toggle {
+  appearance: none;
+  box-shadow: none;
+  border: 0;
+  border-top: 1px solid var(--nc-border);
+  background: none;
+  color: var(--text-muted, #596465);
+  width: 100%;
+  display: block;
+  text-align: left;
+  padding: 11px 0 2px;
+  margin-top: 12px;
+  font: 500 13px/1.6 system-ui;
+  height: auto;
+  cursor: pointer;
+}
+.nc-chart button.nc-toggle:hover {
+  color: inherit;
+}
+@container (max-width:380px) {
+  .nc-legend {
+    gap: 4px 10px;
+  }
+  .nc-key {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .nc-donut {
+    gap: 5%;
+  }
+  .nc-list {
+    width: 55%;
+  }
+  .nc-list b {
+    font-size: 12px;
+  }
+}

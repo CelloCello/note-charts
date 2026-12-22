@@ -1,6 +1,15 @@
-export type Kind = "line" | "bar" | "donut";
+export type Kind =
+  "line" | "bar" | "donut" | "vertical" | "grouped" | "stacked";
+export type Unit = "percent" | "duration" | "number";
+function unitOf(header: string): Unit {
+  if (/[%％][)）]?$/.test(header)) return "percent";
+  if (/mm:ss[)）]?$/.test(header)) return "duration";
+  return "number";
+}
+
 export interface Chart {
   kind: Kind;
+  unit: Unit;
   head: string[];
   rows: string[][];
   num: number[][];
@@ -12,10 +21,11 @@ export interface Chart {
 export function parseTable(kind: Kind, cells: string[][]): Chart | null {
   const [head, ...rows] = cells.map((row) => row.map((s) => s.trim()));
   const line = kind === "line";
+  const multi = kind === "grouped" || kind === "stacked";
   if (
     !head ||
-    head.length < 2 ||
-    head.length > (line ? 4 : 2) ||
+    head.length < (multi ? 3 : 2) ||
+    head.length > (line || multi ? 4 : 2) ||
     head.some((h) => !h)
   )
     return null;
@@ -42,5 +52,11 @@ export function parseTable(kind: Kind, cells: string[][]): Chart | null {
     max < 1e-12
   )
     return null;
-  return { kind, head, rows, num, max, total };
+  const unit = unitOf(head[1]);
+  if (head.slice(2).some((h) => unitOf(h) !== unit)) return null;
+  if (unit === "duration" && num.flat().some((n) => !Number.isInteger(n)))
+    return null;
+  if (unit === "percent" && kind === "donut" && Math.abs(total - 100) > 1e-9)
+    return null;
+  return { kind, unit, head, rows, num, max, total };
 }

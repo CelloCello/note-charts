@@ -1,9 +1,13 @@
 import type { Chart } from "./model";
+import { formatValue, scale } from "./scale";
 export function draw(
   doc: Document,
-  { kind, head, rows, num, max, total }: Chart,
+  chart: Chart,
   title: string,
+  focus = false,
+  zh = false,
 ) {
+  const { kind, head, rows, num, max, total, unit } = chart;
   function add<K extends keyof HTMLElementTagNameMap>(
     p: Element,
     tag: K,
@@ -19,26 +23,20 @@ export function draw(
   function svg<K extends keyof SVGElementTagNameMap>(
     p: Element,
     tag: K,
-    attrs: Record<string, string | number> = {},
+    attrs: Record<string, string | number | undefined> = {},
     txt: string | number = "",
   ) {
     const e = doc.createElementNS("http://www.w3.org/2000/svg", tag);
-    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+    for (const [k, v] of Object.entries(attrs))
+      if (v !== undefined) e.setAttribute(k, String(v));
     e.textContent = String(txt);
     p.append(e);
     return e;
   }
-  const colors = [
-    "#21856e",
-    "#6179d9",
-    "#e69c3c",
-    "#b35f94",
-    "#518693",
-    "#b86548",
-    "#978347",
-    "#797692",
-    "#b68383",
-  ];
+  const colors = Array.from(
+    { length: 9 },
+    (_, i) => "var(--nc-color-" + (i + 1) + ")",
+  );
   const panel = doc.createElement("div");
   panel.className = "nc-figure";
 
@@ -50,102 +48,187 @@ export function draw(
     if (val) add(row, "b", "", val);
     return row;
   }
-  if (kind === "line") {
-    const labels = head.slice(1),
-      keys = add(area, "div", "nc-legend");
+  const valueAt = (i: number, j: number) =>
+    formatValue(num[i][j], unit, rows[i][j + 1]);
+  const labelOf = (h: string) =>
+    h.replace(/\s*[(（](?:[%％]|mm:ss)[)）]$/, "") || h;
+  if (kind !== "bar" && kind !== "donut") {
+    const labels = head.slice(1).map(labelOf);
+    const keys = add(area, "div", "nc-legend");
+    const readout = labels.map((label, j) => legend(keys, j, label, " "));
     const status = add(area, "div", "nc-live");
+    keys.setAttribute("aria-live", "polite");
+    keys.setAttribute("aria-atomic", "true");
+    status.setAttribute("aria-live", "polite");
     const graph = svg(area, "svg", {
       role: "img",
-      viewBox: "0 0 352 175",
+      viewBox: "0 0 360 180",
+      tabindex: 0,
     });
-    // Obsidian's aria-label tooltip handler expects HTMLElement.isShown().
     svg(graph, "title", {}, title);
-    const unit = 10 ** Math.floor(Math.log10(max / 4));
-    const step = Math.ceil(max / 4 / unit) * unit;
-    const x = (i: number) => 34 + (i * 300) / (rows.length - 1),
-      y = (v: number) => 146 - (v * 130) / (step * 4);
-    for (let j = 0; j <= 4; j++) {
-      const val = +(j * step).toPrecision(6);
+    const { ticks, bottom, top, sums } = scale(chart, focus);
+    const tickLabels = ticks.map((v) => formatValue(v, unit));
+    const left = Math.min(
+      96,
+      Math.max(34, ...tickLabels.map((v) => v.length * 8 + 12)),
+    );
+    const line = kind === "line",
+      stacked = kind === "stacked";
+    const right = line ? 334 : 354;
+    const spacing = (right - left) / (rows.length - (line ? 1 : 0));
+    const x = (i: number) => left + spacing * (line ? i : i + 0.5);
+    const y = (v: number) => 150 - (128 * (v - bottom)) / (top - bottom);
+    ticks.forEach((value, j) => {
       svg(graph, "line", {
-        x1: 34,
-        x2: 334,
-        y1: y(val),
-        y2: y(val),
+        x1: left,
+        x2: right,
+        y1: y(value),
+        y2: y(value),
         stroke: "currentColor",
-        opacity: 0.13,
+        opacity: j ? 0.11 : 0.22,
       });
-      svg(graph, "text", { x: 27, y: y(val) + 3, "text-anchor": "end" }, val);
-    }
+      svg(
+        graph,
+        "text",
+        {
+          x: left - 6,
+          y: y(value) + 3,
+          "text-anchor": "end",
+          textLength: tickLabels[j].length > 10 ? left - 8 : undefined,
+          lengthAdjust: "spacingAndGlyphs",
+        },
+        tickLabels[j],
+      );
+    });
     const guide = svg(graph, "line", {
-      y1: 9,
-      y2: 146,
+      y1: 14,
+      y2: 150,
       stroke: "currentColor",
       "stroke-dasharray": "3 3",
-      opacity: 0.4,
+      opacity: line ? 0.38 : 0,
     });
-    const plots = labels.map((label, j) => {
-      const key = legend(keys, j, label, " ");
-      svg(graph, "polyline", {
-        points: num.map((v, i) => x(i) + "," + y(v[j])).join(" "),
-        stroke: colors[j],
-        "stroke-width": 2.5,
-        fill: "none",
-        "stroke-linejoin": "round",
-        "stroke-dasharray": j === 1 ? "6 3" : "none",
+    const marks = rows.map((): SVGElement[] => []);
+    if (line) {
+      labels.forEach((_, j) => {
+        svg(graph, "polyline", {
+          points: num.map((v, i) => x(i) + "," + y(v[j])).join(" "),
+          stroke: colors[j],
+          "stroke-width": 2.45,
+          fill: "none",
+          "stroke-linejoin": "round",
+          "stroke-dasharray": ["none", "6 3", "2 3"][j],
+        });
+        num.forEach((v, i) =>
+          marks[i].push(
+            svg(graph, "circle", {
+              cx: x(i),
+              cy: y(v[j]),
+              r: 3.4,
+              fill: colors[j],
+              stroke: "var(--nc-bg)",
+              "stroke-width": 1.4,
+            }),
+          ),
+        );
       });
-      const dots = num.map((v, i) =>
-        svg(graph, "circle", {
-          cx: x(i),
-          cy: y(v[j]),
-          r: 3.4,
-          fill: colors[j],
-          stroke: "var(--nc-bg)",
-          "stroke-width": 1.4,
-        }),
+    } else {
+      const count = stacked ? 1 : labels.length;
+      const width = Math.min(count === 1 ? 39 : 24, (spacing * 0.7) / count);
+      num.forEach((vals, i) => {
+        let base = 0;
+        vals.forEach((v, j) => {
+          const h = y(base) - y(base + v);
+          const pos = x(i) + (stacked ? -0.5 : j - count / 2) * width;
+          marks[i].push(
+            svg(graph, "rect", {
+              x: pos + 0.7,
+              y: y(base + v),
+              width: width - 1.4,
+              height: h,
+              rx: stacked ? 0 : Math.min(3, width / 4),
+              fill: colors[j],
+            }),
+          );
+          if (stacked) base += v;
+        });
+        const text = stacked ? formatValue(sums[i], unit) : valueAt(i, 0);
+        if (count === 1 && text.length * 7 < spacing - 3)
+          svg(
+            graph,
+            "text",
+            {
+              class: "nc-bar-value",
+              x: x(i),
+              y: y(sums[i]) - 6,
+              "text-anchor": "middle",
+            },
+            text,
+          );
+      });
+    }
+    // Space ticks evenly including the endpoints. Full labels remain in the readout.
+    const longest = Math.max(
+      ...rows.map((r) => Math.min(4, Array.from(r[0]).length)),
+    );
+    const visible = Math.min(
+      rows.length,
+      Math.floor((x(rows.length - 1) - x(0)) / Math.max(32, 13 * longest + 6)) +
+        1,
+    );
+    for (let k = 0; k < visible; k++) {
+      const i = Math.round((k * (rows.length - 1)) / Math.max(1, visible - 1));
+      const chars = Array.from(rows[i][0]);
+      const text =
+        chars.length > 4 ? chars.slice(0, 3).join("") + "…" : rows[i][0];
+      svg(
+        graph,
+        "text",
+        { x: Math.min(334, x(i)), y: 171, "text-anchor": "middle" },
+        text,
       );
-      return { dots, key };
-    });
+    }
+    const tip = add(area, "div", "nc-tip");
+    tip.hidden = true;
+    tip.setAttribute("aria-hidden", "true");
     let selected = rows.length - 1;
     function select(i: number) {
       selected = i;
       guide.setAttribute("x1", String(x(i)));
       guide.setAttribute("x2", String(x(i)));
-      status.textContent = head[0] + " · " + rows[i][0];
-      plots.forEach(({ dots, key }, j) => {
-        dots.forEach((d, k) => d.setAttribute("r", k === i ? "5" : "3.4"));
-        key.lastChild!.textContent = String(num[i][j]);
-      });
+      const note =
+        bottom > 0
+          ? (zh ? " · 縱軸起點 " : " · Axis starts at ") +
+            formatValue(bottom, unit)
+          : "";
+      const sum = stacked
+        ? (zh ? " · 合計 " : " · Total ") + formatValue(sums[i], unit)
+        : "";
+      status.textContent = head[0] + " · " + rows[i][0] + sum + note;
+      readout.forEach((key, j) => (key.lastChild!.textContent = valueAt(i, j)));
+      marks.forEach((group, k) =>
+        group.forEach((el) => {
+          if (line) el.setAttribute("r", k === i ? "5" : "3.4");
+          else el.setAttribute("opacity", k === i ? "1" : "0.83");
+        }),
+      );
+      tip.replaceChildren();
+      add(tip, "strong", "", rows[i][0] + sum);
+      labels.forEach((label, j) => legend(tip, j, label, valueAt(i, j)));
+      tip.classList.toggle("nc-end", x(i) > 180);
     }
-    rows.forEach((r, i) => {
-      if (
-        (i % Math.ceil(rows.length / 8) === 0 && i < rows.length - 1) ||
-        i === rows.length - 1
-      )
-        svg(
-          graph,
-          "text",
-          { x: x(i), y: 166, "text-anchor": "middle" },
-          r[0].slice(0, 4),
-        );
-    });
-    const pick = (e: PointerEvent) => {
+    function pick(e: PointerEvent) {
       const box = graph.getBoundingClientRect();
       if (!box.width) return;
-      select(
-        Math.min(
-          rows.length - 1,
-          Math.max(
-            0,
-            Math.round(
-              ((((e.clientX - box.left) / box.width) * 352 - 34) / 300) *
-                (rows.length - 1),
-            ),
-          ),
-        ),
+      const pos = ((e.clientX - box.left) * 360) / box.width;
+      const i = Math.min(
+        rows.length - 1,
+        Math.max(0, Math.round((pos - x(0)) / spacing)),
       );
-    };
-    graph.setAttribute("tabindex", "0");
+      if (selected !== i) select(i);
+      tip.hidden = e.pointerType !== "mouse";
+    }
     graph.addEventListener("keydown", (e) => {
+      tip.hidden = true;
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
       e.preventDefault();
       select(
@@ -158,9 +241,12 @@ export function draw(
         ),
       );
     });
-    graph.addEventListener("pointermove", pick);
+    graph.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "mouse") pick(e);
+    });
     graph.addEventListener("pointerdown", pick);
-    select(rows.length - 1);
+    graph.addEventListener("pointerleave", () => (tip.hidden = true));
+    select(selected);
   } else if (kind === "donut") {
     area.classList.add("nc-donut");
     const g = svg(area, "svg", {
@@ -185,16 +271,33 @@ export function draw(
         transform: "rotate(" + (start * 3.6 - 90) + " 80 80)",
       });
       start += pct;
-      legend(list, i, r[0], r[1] + " · " + +pct.toFixed(1) + "%");
+      const share =
+        pct > 0 && pct < 0.1
+          ? "<0.1"
+          : pct < 100 && pct > 99.9
+            ? ">99.9"
+            : String(+pct.toFixed(1));
+      legend(
+        list,
+        i,
+        r[0],
+        valueAt(i, 0) + (unit === "percent" ? "" : " · " + share + "%"),
+      );
     });
-    svg(
+    const center = formatValue(total, unit);
+    const totalLabel = svg(
       g,
       "text",
       { x: 80, y: 84, "text-anchor": "middle", class: "nc-total" },
-      +total.toPrecision(9),
+      center,
     );
-    svg(g, "text", { x: 80, y: 105, "text-anchor": "middle" }, head[1]);
+    totalLabel.style.fontSize = Math.min(32, 175 / center.length) + "px";
+    const caption = labelOf(head[1]);
+    if (caption.length <= 9)
+      svg(g, "text", { x: 80, y: 105, "text-anchor": "middle" }, caption);
+    else list.prepend(add(list, "div", "nc-live", caption));
   } else {
+    const ceiling = unit === "percent" && max <= 100 ? 100 : max;
     const multi = head.length > 2;
     if (multi) {
       const keys = add(area, "div", "nc-legend");
@@ -206,9 +309,9 @@ export function draw(
         const label = multi ? r[0] + " · " + head[j + 1] : r[0];
         add(row, "span", "", label);
         const bar = add(add(row, "div"), "i");
-        bar.style.width = (value / max) * 100 + "%";
+        bar.style.width = (value / ceiling) * 100 + "%";
         if (multi) bar.style.backgroundColor = colors[j];
-        add(row, "b", "", r[j + 1]);
+        add(row, "b", "", valueAt(i, j));
       });
     });
   }

@@ -23,6 +23,7 @@ npm run package
 ## 設計
 
 - `src/model.ts` 純函式解析表格、驗證結構和數值。資料不符合規約時傳回 null，避免以零替代缺值。
+- `src/scale.ts` 計算共用刻度、時間及百分比格式。用 [gallery.md](../examples/gallery.md) 驗證各排列與標籤，刻度需完整落在 SVG 範圍內。
 - `src/render.ts` 用目前視窗的 Document 建立 SVG 與 HTML。標籤透過 textContent 輸出，無需外部繪圖服務。
 - `src/callouts.ts` 針對指定 Callout 找到單一表格或清單。圖表完成後才隱藏原表，按鈕可切換。重複呼叫不插入第二張圖，清理時恢復表格。
 - `src/main.ts` 註冊 Markdown 後處理器，並在 Live Preview 編輯器建立與 viewport 變動時，於下一個 animation frame 補查已存在的 Callout。這涵蓋先建立編輯器、後載入外掛的順序。卸載時取消待執行的工作並清理圖表。

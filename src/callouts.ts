@@ -23,6 +23,7 @@ function tableView(
   table: HTMLTableElement,
   kind: string,
   title: string,
+  option: string,
   zh: boolean,
 ): Dispose | null {
   const cells = Array.from(table.rows, (r) =>
@@ -39,13 +40,20 @@ function tableView(
     const chartKind = kind.split("-")[0];
     if (chartKind !== "line" && chartKind !== "bar" && chartKind !== "donut")
       return null;
-    const chart = parseTable(chartKind, cells);
+    const layout =
+      chartKind === "bar" &&
+      (option === "vertical" || option === "stacked" || option === "grouped")
+        ? option
+        : chartKind;
+    const chart = parseTable(layout, cells);
     if (!chart) return null;
     const render = (bar: boolean) =>
       draw(
         panel.ownerDocument,
         bar ? { ...chart, kind: "bar" } : chart,
         title || chart.head.join(" / "),
+        option === "focus",
+        zh,
       );
     let figure = render(false);
     panel.append(figure);
@@ -123,11 +131,24 @@ export function enhance(root: HTMLElement) {
     } else if (!lists.length && tables.length === 1 && !tables[0].hidden) {
       const title =
         call.querySelector(".callout-title-inner")?.textContent ?? "";
-      dispose = tableView(panel, tables[0], type, title, zh);
+      dispose = tableView(
+        panel,
+        tables[0],
+        type,
+        title,
+        call.dataset.calloutMetadata ?? "",
+        zh,
+      );
     } else continue;
     if (!dispose) continue;
     if (type === "compare") body.append(panel);
-    else body.prepend(panel);
+    else if (tables.length && !lists.length) {
+      // Place the chart where its source appears, preserving linked captions.
+      const host = Array.from(body.children).find((child) =>
+        child.contains(tables[0]),
+      );
+      body.insertBefore(panel, host ?? null);
+    } else body.prepend(panel);
     call.classList.add("nc-ready");
     disposers.set(panel, () => {
       dispose();

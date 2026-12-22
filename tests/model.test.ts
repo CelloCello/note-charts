@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { parseTable } from "../src/model";
+import { formatValue, scale } from "../src/scale";
 describe("Markdown data", () => {
   const head = ["Week", "Count"];
   const series = (n: number) => [
@@ -76,4 +77,76 @@ describe("Markdown data", () => {
       ),
     ).toBeNull();
   });
+});
+
+it("validates multi-series layout and scales stacked bars by row total", () => {
+  const cells = [
+    ["Week", "A", "B"],
+    ["one", "10", "5"],
+    ["two", "8", "12"],
+  ];
+  for (const kind of ["grouped", "stacked"] as const) {
+    expect(
+      parseTable(
+        kind,
+        cells.map((r) => r.slice(0, 2)),
+      ),
+    ).toBeNull();
+    expect(
+      parseTable(
+        kind,
+        cells.map((r) => [...r, "3", "4"]),
+      ),
+    ).toBeNull();
+    expect(
+      parseTable(kind, [cells[0], ...Array(10).fill(cells[1])]),
+    ).toBeNull();
+  }
+  expect(parseTable("vertical", cells)).toBeNull();
+  expect(scale(parseTable("stacked", cells)!, true)).toMatchObject({
+    bottom: 0,
+    top: 20,
+    sums: [15, 20],
+  });
+  expect(scale(parseTable("grouped", cells)!, false).top).toBe(12);
+});
+it("keeps incomplete shares, mixed units and fractional seconds as tables", () => {
+  expect(
+    parseTable("donut", [
+      ["A", "份額（%）"],
+      ["One", "20"],
+    ]),
+  ).toBeNull();
+  expect(
+    parseTable("grouped", [
+      ["A", "A (%)", "B"],
+      ["One", "20", "3"],
+    ]),
+  ).toBeNull();
+  expect(
+    parseTable("bar", [
+      ["A", "耗時 (mm:ss)"],
+      ["One", "1.1"],
+    ]),
+  ).toBeNull();
+});
+it("formats explicit units and original decimal precision", () => {
+  expect(formatValue(1540, "duration")).toBe("25:40");
+  expect(formatValue(5, "duration")).toBe("0:05");
+  expect(formatValue(45, "percent")).toBe("45%");
+  expect(formatValue(1200.1, "number", "1200.10")).toBe("1,200.10");
+});
+it("only zooms on request and keeps flat data on a nonempty scale", () => {
+  const cells = [
+    ["Week", "Time (mm:ss)"],
+    ["1", "1690"],
+    ["2", "1540"],
+  ];
+  const chart = parseTable("line", cells)!;
+  expect(scale(chart, false).bottom).toBe(0);
+  expect(scale(chart, true)).toMatchObject({ bottom: 1530, top: 1710 });
+  cells[2][1] = "1690";
+  expect(scale(parseTable("line", cells)!, true).top).toBeGreaterThanOrEqual(
+    1690,
+  );
 });

@@ -38,6 +38,13 @@ Copy a block into a note. Use Reading view or move the cursor outside the callou
 | `[!bar-chart]` | Comparing categories | 1–9 | 1 |
 | `[!donut-chart]` | Shares of one total | 1–9 | 1 |
 
+[See all 15 examples](examples/gallery.md). To add a caption, put a short paragraph before the table with a quoted blank line on either side.
+
+- Use `[!bar-chart|vertical]` for a single series. Use `[!bar-chart|grouped]` to compare 2–3 series in the same unit. Use `[!bar-chart|stacked]` only when those series form an additive breakdown. All three accept 1–9 rows.
+- End each numeric header with `(%)` or `（%）` for percentages. Enter `38` for 38%. Bars use a ceiling of 100 when all values or stack totals fit that range. A percentage donut must add up to 100 or the table stays visible.
+- For `Time (mm:ss)`, enter whole seconds. The value `1540` appears as `25:40`. Lines start at zero by default. Use `[!line-chart|focus]` for small changes. A nonzero baseline is explicitly labeled.
+- Tap, hover or focus a line or column plot and use the arrow keys to inspect full labels and values. The x-axis shortens long labels and skips crowded ticks.
+
 ### Line
 
 ```markdown
@@ -50,7 +57,7 @@ Copy a block into a note. Use Reading view or move the cursor outside the callou
 > | W3 | 45 | 50 |
 ```
 
-Points are evenly spaced in row order. Use short labels, as the x-axis shows up to the first four characters. The last point is selected initially. Move the pointer across the plot or focus it and use the left and right arrow keys.
+Points are evenly spaced in row order. The last point is selected initially. Move the pointer across the plot or focus it and use the left and right arrow keys.
 
 ### Bar
 

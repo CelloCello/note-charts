@@ -4,10 +4,10 @@
 
 - Add cards, steps, timelines, progress and responsive comparisons. Horizontal steps adapt to narrow panes.
 - Add an animation preference with reduced motion support, alternate chart views, a copyable AI prompt and an optional Agent Skill.
-- Render line, horizontal bar and donut charts from Markdown tables in Obsidian callouts.
+- Render line, horizontal, vertical, grouped and stacked bar charts, plus donut charts from Markdown tables in Obsidian callouts.
 - Show the source table on demand and restore it on unload. Leave unsupported data visible.
 - Support Reading view and Live Preview, including callouts already present when the editor extension loads.
-- Inspect individual line values with the pointer or arrow keys.
+- Inspect line and column values with a pointer, touch or arrow keys. Support captions, explicit percent and duration units, and opt-in focused line axes.
 - Include English and Traditional Chinese instructions, a sample note and guidance for AI-assisted writing.
 
 This is the first version of `note-charts`. Earlier ChartLab prototypes and local build numbers were never published. Disable `note-charts-poc` before installing this plugin. Existing Markdown needs no migration.

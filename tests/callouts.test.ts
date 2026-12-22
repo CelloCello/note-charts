@@ -63,3 +63,52 @@ it("leaves unrelated, ambiguous or malformed tables alone", () => {
   expect(enhance(root)).toEqual([]);
   expect(table.hidden).toBe(false);
 });
+
+it("keeps the original caption and its links in place", () => {
+  const { table, root } = setup();
+  const wrapper = document.createElement("div");
+  table.before(wrapper);
+  wrapper.append(table);
+  const link = document.createElement("a");
+  wrapper.before(link);
+  const [panel] = enhance(root);
+  expect(link.nextElementSibling).toBe(panel);
+  expect(panel.nextElementSibling).toBe(wrapper);
+  cleanup(panel);
+  expect(link.nextElementSibling).toBe(wrapper);
+});
+it("does not show percentages twice or stretch short bars to 100%", () => {
+  const { table, root } = setup("bar-chart");
+  table.rows[0].cells[1].textContent = "Share (%)";
+  table.rows[1].cells[1].textContent = "45";
+  const [panel] = enhance(root);
+  expect(panel.querySelector("i")?.style.width).toBe("45%");
+  cleanup(panel);
+  root.dataset.callout = "donut-chart";
+  table.rows[2].cells[1].textContent = "55";
+  const [donut] = enhance(root);
+  expect(donut.querySelector(".nc-total")?.textContent).toBe("100%");
+  expect(donut.querySelector(".nc-key b")?.textContent).toBe("45%");
+});
+it.each(["vertical", "grouped", "stacked"])(
+  "renders %s columns and supports keyboard inspection",
+  (option) => {
+    const { root, table } = setup("bar-chart");
+    root.dataset.calloutMetadata = option;
+    if (option !== "vertical")
+      Array.from(table.rows).forEach(
+        (row, i) => (row.insertCell().textContent = i ? "12" : "B"),
+      );
+    const [panel] = enhance(root);
+    const graph = panel.querySelector("svg")!;
+    const bars = graph.querySelectorAll("rect");
+    expect(bars.length).toBe(option === "vertical" ? 2 : 4);
+    if (option === "stacked")
+      expect(bars[0].getAttribute("x")).toEqual(bars[1].getAttribute("x"));
+    graph.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft" }));
+    expect(panel.querySelector(".nc-live")?.textContent).toContain("Week · W1");
+    expect(panel.querySelector(".nc-legend b")?.textContent).toBe("3");
+    cleanup(panel);
+    expect(table.hidden).toBe(false);
+  },
+);

@@ -19,6 +19,8 @@ Write `> [!type] Short title`, a quoted blank line `>`, then the content. Prefix
 - `[!line-chart]` for 2–24 equally spaced samples with 1–3 numeric series sharing a unit.
 - `[!bar-chart]` for comparing 1–9 categories with one numeric column.
 - `[!donut-chart]` for 1–9 mutually exclusive parts of a whole, without a total row.
+- Use `[!bar-chart|vertical]` for 1–9 categories in one series. For 2–3 series in the same unit use `[!bar-chart|grouped]` to compare values side by side. Reserve `[!bar-chart|stacked]` for mutually exclusive parts that can be added.
+- End all numeric headers with `(%)` for percentage points (write 45 for 45%, sum to 100 for donuts) or `(mm:ss)` for whole seconds. Use `[!line-chart|focus]` only to zoom in on small changes. Explain the shifted baseline. An optional sentence before the table needs a quoted blank line on each side.
 
 For charts, the first column contains short labels. Use nonempty headers with units and plain nonnegative decimals, with at least one positive value. For incomplete, negative or mixed-unit series use an ordinary table. Never invent figures, dates, sources or task status. Verify totals, units, time intervals and captions.
 

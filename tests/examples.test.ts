@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
+import { galleryBlocks } from "../src/integration";
 import { parseTable } from "../src/model";
 
 // Check the simple, quoted pipe tables used by our copyable snippets.
@@ -41,41 +42,44 @@ it.each([
   },
 );
 
-it("keeps every chart in the gallery renderable with its caption and metadata", () => {
-  const text = readFileSync("examples/gallery.md", "utf8");
-  const blocks = text.match(/(?:^>.*\n)+/gm)!;
-  expect(blocks).toHaveLength(15);
-  const layouts = [];
-  for (const block of blocks) {
-    const match = /^> \[!(line|bar|donut)-chart(?:\|(\w+))?\]/.exec(block);
-    if (!match) continue;
-    const [, kind, option] = match;
-    const layout = kind === "bar" && option ? option : kind;
-    if (
-      layout !== "line" &&
-      layout !== "bar" &&
-      layout !== "donut" &&
-      layout !== "vertical" &&
-      layout !== "grouped" &&
-      layout !== "stacked"
-    )
-      throw new Error(layout);
-    const [head, separator, ...rows] = block
-      .split("\n")
-      .filter((s) => s.startsWith("> |"))
-      .map((s) => s.split("|").slice(1, -1));
-    expect(separator).toHaveLength(head.length);
-    expect(parseTable(layout, [head, ...rows])).not.toBeNull();
-    layouts.push(layout);
-  }
-  expect(layouts).toEqual([
-    "line",
-    "line",
-    "donut",
-    "donut",
-    "bar",
-    "vertical",
-    "grouped",
-    "stacked",
-  ]);
-});
+it.each(["examples/gallery.md", "examples/gallery.en.md"])(
+  "keeps every chart in %s renderable with its caption and metadata",
+  (path) => {
+    const text = readFileSync(path, "utf8");
+    const blocks = galleryBlocks(text);
+    expect(blocks).toHaveLength(15);
+    const layouts = [];
+    for (const block of blocks) {
+      const match = /^> \[!(line|bar|donut)-chart(?:\|(\w+))?\]/.exec(block);
+      if (!match) continue;
+      const [, kind, option] = match;
+      const layout = kind === "bar" && option ? option : kind;
+      if (
+        layout !== "line" &&
+        layout !== "bar" &&
+        layout !== "donut" &&
+        layout !== "vertical" &&
+        layout !== "grouped" &&
+        layout !== "stacked"
+      )
+        throw new Error(layout);
+      const [head, separator, ...rows] = block
+        .split("\n")
+        .filter((s) => s.startsWith("> |"))
+        .map((s) => s.split("|").slice(1, -1));
+      expect(separator).toHaveLength(head.length);
+      expect(parseTable(layout, [head, ...rows])).not.toBeNull();
+      layouts.push(layout);
+    }
+    expect(layouts).toEqual([
+      "line",
+      "line",
+      "donut",
+      "donut",
+      "bar",
+      "vertical",
+      "grouped",
+      "stacked",
+    ]);
+  },
+);

@@ -115,7 +115,24 @@ Horizontal steps stack below 520 CSS pixels of available callout content or abov
 
 - Switch a line or donut chart to bars, or a comparison to the original table. View changes stay local to the rendered block. Checking a task uses Obsidian’s normal Markdown editing behavior.
 - **Settings → Note Charts → Enable animations** is on by default. Turning it off applies immediately. System reduced motion always wins. The preference is saved in the active configuration folder as `plugins/note-charts/data.json`. Keep this file when updating.
-- **Note Charts: Copy AI writing instructions** copies only the built-in [prompt](docs/PROMPT.md) in English or Traditional Chinese. The command does not read note text or send data to a service. The optional [Agent Skill](skills/note-charts/SKILL.md) is separate from the plugin. Install the complete `skills/note-charts/` folder using your agent’s skill manager.
+- **Note Charts: Copy AI writing instructions** copies only the built-in [English prompt](docs/PROMPT.md). The command does not read note text or send data to a service. The optional [Agent Skill](skills/note-charts/SKILL.md) is separate from the plugin. Install the complete `skills/note-charts/` folder using your agent’s skill manager.
+
+### AI integration
+
+[Desktop settings](docs/screenshots/setting.png) · [Mobile emulation](docs/screenshots/setting-mobile.png) · Screenshots in Traditional Chinese.
+
+Open **Settings → Note Charts → AI integration**. The interface and examples follow Obsidian’s language (Traditional Chinese for Chinese locales, English otherwise). The prompt and [vault rules](docs/VAULT-RULES.md) are always in English. They instruct the AI to use your preferred language for the note, including chart labels and table headers, while preserving callout syntax.
+
+All examples and text are bundled for offline use. If the clipboard is unavailable, a dialog shows selectable text for manual copying.
+
+| Button | How to use it |
+| --- | --- |
+| Copy prompt | Paste the same instructions as the command palette action into a chat, then supply your own material. |
+| Copy install command | Review the command and skill, then run it from a trusted **Note Charts source checkout** on macOS or Linux. It links `skills/note-charts` to `~/.agents/skills/note-charts` for all Codex projects under that user account. |
+| Copy AGENTS.md rules | Review and merge the snippet into your vault’s `AGENTS.md`, skipping rules you already have. |
+| View examples | Browse 15 [examples](examples/gallery.en.md) covering all eight components. Switch to the Markdown source or copy a complete callout. Data is fictional and sample tasks are read-only. |
+
+The install command requires the source tree with the skill, which is separate from the three-file plugin ZIP. Existing files, directories and symlinks are preserved. Keep the checkout in place. Changes to its skill apply to the linked installation. On mobile you can copy the command for use on your computer. The plugin never runs the command, accesses agent configuration or vault rules, or transmits notes.
 
 ## Writing guidelines
 

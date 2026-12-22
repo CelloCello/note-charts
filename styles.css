@@ -767,3 +767,89 @@
     transition: r 110ms ease-out;
   }
 }
+
+/* Settings and bundled examples use the active Obsidian theme. */
+.nc-ai-settings {
+  container-type: inline-size;
+}
+.nc-ai-settings .setting-item-control {
+  flex: 0 0 auto;
+}
+.nc-ai-settings .setting-item-control button {
+  white-space: nowrap;
+  min-width: max-content;
+  height: auto;
+  min-height: 32px;
+  padding-block: 6px;
+}
+.nc-gallery-modal {
+  width: min(610px, 95vw);
+}
+.nc-example-tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block: 6px 16px;
+}
+.nc-example-tools select {
+  flex: 1 1 145px;
+  min-width: 0;
+  max-width: 100%;
+}
+.nc-example-preview .callout {
+  margin: 0;
+}
+.nc-example-preview[hidden],
+.nc-example-source[hidden] {
+  display: none !important;
+}
+.nc-gallery-modal .modal-content {
+  container-type: inline-size;
+}
+@container (max-width:460px) {
+  .nc-example-tools select {
+    flex-basis: 100%;
+  }
+  .nc-example-tools button {
+    flex: 1 1 auto;
+  }
+}
+.nc-example-source pre,
+.nc-manual-copy {
+  width: 100%;
+  user-select: text;
+  -webkit-user-select: text;
+  font: var(--font-ui-small)/1.65 var(--font-monospace);
+  background: var(--background-secondary);
+  border-radius: var(--radius-m);
+  padding: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.nc-example-source code {
+  white-space: inherit;
+}
+@container (max-width:480px) {
+  body .setting-group.nc-ai-settings .setting-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    padding-block: 12px;
+  }
+  .nc-ai-settings .setting-item-info {
+    margin: 0;
+  }
+  body .setting-group.nc-ai-settings .setting-item-control {
+    margin: 0;
+    padding: 0;
+    justify-content: flex-start;
+  }
+  .nc-ai-settings .setting-item-control button {
+    min-height: 44px;
+    width: 100%;
+  }
+}
+.is-mobile .nc-example-tools :is(select, button) {
+  min-height: 44px;
+}

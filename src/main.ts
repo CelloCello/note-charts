@@ -1,12 +1,10 @@
 import {
   Plugin,
-  Notice,
   MarkdownRenderChild,
   PluginSettingTab,
   type SettingDefinitionItem,
 } from "obsidian";
-import english from "../docs/PROMPT.md";
-import chinese from "../docs/PROMPT.zh-TW.md";
+import { aiSettings, copyPrompt } from "./ai-settings";
 import { ViewPlugin } from "@codemirror/view";
 import type { EditorView, ViewUpdate } from "@codemirror/view";
 import { enhance, cleanup } from "./callouts";
@@ -74,25 +72,7 @@ export default class NoteCharts extends Plugin {
     this.addCommand({
       id: "copy-writing-instructions",
       name: this.chinese ? "複製 AI 寫作指引" : "Copy AI writing instructions",
-      callback: async () => {
-        const zh = this.chinese;
-        try {
-          await this.app.workspace.containerEl.ownerDocument.defaultView!.navigator.clipboard.writeText(
-            zh ? chinese : english,
-          );
-          new Notice(
-            zh
-              ? "已複製 Note Charts 寫作指引"
-              : "Copied Note Charts writing instructions",
-          );
-        } catch {
-          new Notice(
-            zh
-              ? "無法寫入剪貼簿，請從文件複製指引。"
-              : "Clipboard unavailable. Copy the prompt from the documentation.",
-          );
-        }
-      },
+      callback: () => copyPrompt(this.app, this.chinese),
     });
     this.registerMarkdownPostProcessor((el, ctx) => {
       const panels = enhance(el);
@@ -120,6 +100,7 @@ class NoteChartsSettings extends PluginSettingTab {
           : "Animate charts and lists briefly. System reduced motion takes precedence.",
         control: { type: "toggle", key: "animations", defaultValue: true },
       },
+      aiSettings(this.app, zh),
     ];
   }
   getControlValue(key: string) {

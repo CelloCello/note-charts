@@ -33,6 +33,12 @@ npm run package
 
 - `src/components.ts` 沿用清單、核取方塊及表格節點。各區塊負責清除自己的標記、事件與觀察器。設定開關與系統偏好共同控制 CSS 動畫。AI 指引在建置時以文字打包，只在執行指令時寫入剪貼簿。
 
+## AI 整合設定
+
+`src/ai-settings.ts` 使用原生設定群組，設定頁與命令面板共用 [PROMPT.md](PROMPT.md)。各語系均複製英文提示詞與 [VAULT-RULES.md](VAULT-RULES.md)，介面、通知與範例仍依 Obsidian 語言顯示。`src/integration.ts` 提供固定的本機連結指令與範例分段。原始碼只解析隨附的兩份 gallery，透過 Obsidian 的 MarkdownRenderer 在視窗中預覽。更新範例時保持中英文順序和下拉選單一致。
+
+在獨立 Vault 的桌面與手機模式確認四個按鈕、剪貼簿失敗時的手動複製、切換範例、切換到原始碼和關閉視窗。確認複製不修改 Vault，且停用外掛後可正常還原。安裝指令的測試使用暫存 HOME 和虛構的本機原始碼目錄。
+
 ## 整合測試清單
 
 1. 在隔離 Vault 先開範例，停用外掛時確認三張表可讀。再啟用外掛，檢查先載入筆記的情境。

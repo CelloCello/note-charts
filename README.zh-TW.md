@@ -115,7 +115,24 @@
 
 - 折線圖與環形圖可以切換成橫條圖，比較視圖能切回原表。視圖切換只影響當下的呈現。勾選任務則由 Obsidian 原生機制更新 Markdown。
 - [設定 → Note Charts → 啟用動畫](docs/screenshots/setting.png) 預設開啟。關閉立即生效，系統的「減少動態效果」優先。偏好儲存在目前設定目錄的 `plugins/note-charts/data.json`，更新時請保留。桌機與手機若使用不同設定目錄，可以各自選擇。
-- 從命令面板執行「Note Charts: 複製 AI 寫作指引」，會依介面語言複製[繁中](docs/PROMPT.zh-TW.md)或[英文](docs/PROMPT.md)指引。指令只複製內建文字，不讀取筆記或連線到 AI。另提供[選用的 Agent Skill](skills/note-charts/SKILL.md)，可用 AI 工具的 Skill 管理方式安裝完整的 `skills/note-charts/` 目錄。
+- 從命令面板執行「Note Charts: 複製 AI 寫作指引」，會複製[英文提示詞](docs/PROMPT.md)。指令只複製內建文字，不讀取筆記或連線到 AI。另提供[選用的 Agent Skill](skills/note-charts/SKILL.md)，可用 AI 工具的 Skill 管理方式安裝完整的 `skills/note-charts/` 目錄。
+
+### AI 整合
+
+[桌面設定頁](docs/screenshots/setting.png) · [手機模擬畫面](docs/screenshots/setting-mobile.png)
+
+在「設定 → Note Charts → AI 整合」可以使用下列功能。中文介面會顯示繁體中文說明與範例，其他語言則顯示英文。提示詞與 [Vault 規則](docs/VAULT-RULES.md) 一律以英文複製。兩者都要求 AI 依你指定的語言撰寫筆記、圖表標籤與表頭，並保留 Callout 語法。
+
+所有範例和文字都隨外掛提供，離線即可使用。外掛只在按下複製時寫入剪貼簿，無法寫入時會顯示可手動選取的文字。
+
+| 按鈕 | 用法 |
+| --- | --- |
+| 複製提示詞 | 貼到 AI 對話，再提供要整理的內容。與命令面板共用同一份寫作指引。 |
+| 複製安裝指令 | 在 macOS 或 Linux 終端機中，從可信任的 Note Charts **原始碼根目錄**執行。指令將 `skills/note-charts` 連結到 `~/.agents/skills/note-charts`，供此使用者的所有 Codex 專案使用。 |
+| 複製規則 | 檢閱後手動合併到 Vault 的 `AGENTS.md`。已有類似規則時只補缺少的部分。 |
+| 查看範例 | 從 15 個[範例](examples/gallery.md)中切換，預覽八種元件、切換到原始碼或複製整個 Callout。範例使用虛構資料，任務核取方塊僅供預覽。 |
+
+安裝指令需要包含 Skill 的原始碼，外掛 ZIP 僅含外掛執行檔、樣式和 manifest。執行前先檢閱指令及 Skill。既有檔案、目錄或連結都會保留。保留原始碼目錄以維持連結有效，後續修改 Skill 也會影響本機使用的版本。手機可以複製指令供電腦使用。外掛不執行指令、不讀寫 AI 設定或 Vault 規則，也不會傳送筆記。
 
 ## 寫作原則
 

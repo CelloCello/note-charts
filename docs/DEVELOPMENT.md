@@ -24,11 +24,13 @@ npm run package
 
 - `src/model.ts` 純函式解析表格、驗證結構和數值。資料不符合規約時傳回 null，避免以零替代缺值。
 - `src/render.ts` 用目前視窗的 Document 建立 SVG 與 HTML。標籤透過 textContent 輸出，無需外部繪圖服務。
-- `src/callouts.ts` 針對指定 Callout 找到單一表格。圖表完成後才隱藏原表，按鈕可切換。重複呼叫不插入第二張圖，清理時恢復表格。
+- `src/callouts.ts` 針對指定 Callout 找到單一表格或清單。圖表完成後才隱藏原表，按鈕可切換。重複呼叫不插入第二張圖，清理時恢復表格。
 - `src/main.ts` 註冊 Markdown 後處理器，並在 Live Preview 編輯器建立與 viewport 變動時，於下一個 animation frame 補查已存在的 Callout。這涵蓋先建立編輯器、後載入外掛的順序。卸載時取消待執行的工作並清理圖表。
-- 建置保留 Obsidian 和 CodeMirror 為宿主提供的模組。執行時無檔案寫入、遙測、網路請求、外部 AI 依賴或金鑰。
+- 建置保留 Obsidian 和 CodeMirror 為宿主提供的模組。除由 Obsidian 保存動畫偏好外，外掛不自行寫入檔案。無遙測、網路請求、外部 AI 依賴或金鑰。
 
 整合依賴 Obsidian 渲染後的 `.callout`、`.callout-content`、`data-callout` 與 table 結構。Obsidian 升級時需重新實測。開發型別版本與最低執行版本分開管理。
+
+- `src/components.ts` 沿用清單、核取方塊及表格節點。各區塊負責清除自己的標記、事件與觀察器。設定開關與系統偏好共同控制 CSS 動畫。AI 指引在建置時以文字打包，只在執行指令時寫入剪貼簿。
 
 ## 整合測試清單
 
@@ -40,3 +42,5 @@ npm run package
 6. 對照測試前後的 Markdown，確認外掛未改寫原文。不得將 Vault、個人資料或裝置設定提交到版本庫。
 
 首版的渲染程式在版本重編前，已於 macOS Obsidian 1.15.0 的 ChartLab 完成六輪兩種檢視切換、捲動、數值更新、表格切換、重載及停用後再啟用。測試前後原文一致。參考[閱讀畫面](reading.png)和[編輯畫面](live-preview.png)。Source mode、跨視窗、各種主題與手機實機仍需另驗。CI 只涵蓋自動化檢查和打包。
+
+另用 [components.md](../examples/components.md) 驗證五種文字與進度元件。確認 700 px 橫排、350 px 直排，勾選與還原任務，切換比較表格。關閉動畫後檢查已開啟的視圖、重新載入偏好，並測試系統減少動態效果。滑鼠停留 SVG 時應無工具提示例外。驗證剪貼簿指令時請用測試替身保護使用者剪貼簿。

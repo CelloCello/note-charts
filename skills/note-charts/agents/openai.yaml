@@ -1,0 +1,4 @@
+interface:
+  display_name: "Note Charts"
+  short_description: "Write readable Obsidian notes with Note Charts callouts"
+  default_prompt: "Use $note-charts to add a useful visualization to my Obsidian note."

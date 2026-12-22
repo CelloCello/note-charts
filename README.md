@@ -2,9 +2,9 @@
 
 **English** · [繁體中文](README.zh-TW.md)
 
-Turn one Markdown table into a line, bar or donut chart in Obsidian. Keep the numbers in your note, inspect them under the chart, and edit them in Markdown. The table stays readable when the plugin is off.
+Turn Markdown tables and lists into eight kinds of visuals in Reading view and Live Preview. Keep each fact in one place. The original note stays readable when the plugin is off.
 
-**0.1.0 · Private build** · [Install](#install) · [Chart syntax](#chart-syntax) · [Sample note in Chinese](examples/practice.md) · [AI writing guide in Chinese](docs/AI-WRITING.md)
+**0.1.0 · Unpublished** · [Install](#install) · [Chart syntax](#chart-syntax) · [Chart example](examples/practice.md) · [More components](examples/components.md) · [AI writing guide in Chinese](docs/AI-WRITING.md)
 
 ![Two lines compare listening and speaking practice over eight weeks in Reading view](docs/reading.png)
 
@@ -80,11 +80,40 @@ Bars follow table order. Order the rows by value for a ranking, or preserve a me
 
 The plugin divides each value by the sum of all rows. Use mutually exclusive parts of the whole and omit the total row. Choose either a bar chart or a donut chart for the same data according to the question.
 
+## Cards, steps, timelines, progress and comparisons
+
+[Full example](examples/components.md) · [Reading view](docs/screenshots/desktop.png) · [Live Preview](docs/screenshots/live.png) · [Narrow pane](docs/screenshots/small1.png)
+
+Use one list or table in each callout. Labels and column names can be in any language.
+
+| Callout | Source |
+| --- | --- |
+| `[!cards]` | Bullets beginning with `**Label** Value`. Add a nested bullet for context. |
+| `[!steps]` | A numbered list starting at 1. For short instructions use the horizontal variant below. |
+| `[!timeline]` | Bullets beginning with a bold date or phase. The order is preserved. |
+| `[!progress]` | Native checkbox tasks inside the callout, or a table ordered by item, current, target and optional unit. Current must be nonnegative, target positive. The fill stops at 100% and the actual value remains visible. |
+| `[!compare]` | One criterion column followed by two or three alternatives. Narrow panes repeat the option names. |
+
+```markdown
+> [!steps|horizontal] Review a recording
+>
+> 1. **Listen** Mark pauses.
+> 2. **Retell** Hide the transcript.
+> 3. **Check** Identify missed details.
+```
+
+Horizontal steps stack below 520 CSS pixels of available callout content or above four items. Keep long instructions vertical. Use Mermaid for Gantt charts.
+
+## Views, settings and AI
+
+- Switch a line or donut chart to bars, or a comparison to the original table. View changes stay local to the rendered block. Checking a task uses Obsidian’s normal Markdown editing behavior.
+- **Settings → Note Charts → Enable animations** is on by default. Turning it off applies immediately. System reduced motion always wins. The preference is saved in the active configuration folder as `plugins/note-charts/data.json`. Keep this file when updating.
+- **Note Charts: Copy AI writing instructions** copies only the built-in [prompt](docs/PROMPT.md) in English or Traditional Chinese. The command does not read note text or send data to a service. The optional [Agent Skill](skills/note-charts/SKILL.md) is separate from the plugin. Install the complete `skills/note-charts/` folder using your agent’s skill manager.
+
 ## Writing guidelines
 
 - Use a single table per callout. Start every line with `>` and leave a quoted blank line before the table. Keep headers and first-column labels nonempty.
 - Put units in headers. Use nonnegative numbers such as `0` and `12.5`. Leave out thousands separators, percent signs, currency symbols and exponent notation. The largest value must be between 10⁻¹² and 9,007,199,254,740,991. Missing values, all zeros, malformed rows and unsupported sizes leave the table visible when detected.
-- These are the only three custom callouts. For instructions, use a numbered list. For qualitative comparisons, use a Markdown table. For branching processes, use Mermaid. Keep the conclusion and source readable without the chart.
 - AI tools can use the same examples. Give the writer your vault conventions and a reason to choose a chart. Never invent missing measurements or duplicate the data in HTML. Rendering is local and requires no AI service or network access.
 
 ## Troubleshooting

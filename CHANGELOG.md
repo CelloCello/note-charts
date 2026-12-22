@@ -1,7 +1,9 @@
 # Changelog
 
-## 0.1.0 — Initial private build
+## 0.1.0 — First release candidate (unpublished)
 
+- Add cards, steps, timelines, progress and responsive comparisons. Horizontal steps adapt to narrow panes.
+- Add an animation preference with reduced motion support, alternate chart views, a copyable AI prompt and an optional Agent Skill.
 - Render line, horizontal bar and donut charts from Markdown tables in Obsidian callouts.
 - Show the source table on demand and restore it on unload. Leave unsupported data visible.
 - Support Reading view and Live Preview, including callouts already present when the editor extension loads.

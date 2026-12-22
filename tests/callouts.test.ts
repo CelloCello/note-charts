@@ -112,3 +112,30 @@ it.each(["vertical", "grouped", "stacked"])(
     expect(table.hidden).toBe(false);
   },
 );
+
+it("shows the original table instead of summing different currencies", () => {
+  const { root, table } = setup("bar-chart");
+  root.dataset.calloutMetadata = "stacked";
+  table.rows[0].cells[1].textContent = "Cost (USD)";
+  Array.from(table.rows).forEach(
+    (row, i) => (row.insertCell().textContent = i ? "35" : "Cost (TWD)"),
+  );
+  expect(enhance(root)).toHaveLength(0);
+  expect(table.hidden).toBe(false);
+});
+it("uses distinct focus axis labels and an accurate baseline", () => {
+  const { root, table } = setup();
+  root.dataset.calloutMetadata = "focus";
+  table.rows[1].cells[1].textContent = "1.000000000000001";
+  table.rows[2].cells[1].textContent = "1.000000000000002";
+  const [panel] = enhance(root);
+  const ticks = Array.from(
+    panel.querySelectorAll('svg text[text-anchor="end"]'),
+    (node) => node.textContent,
+  );
+  expect(ticks.length).toBeGreaterThan(1);
+  expect(new Set(ticks).size).toBe(ticks.length);
+  expect(panel.querySelector(".nc-live")!.textContent).toContain(
+    "Axis starts at " + ticks[0],
+  );
+});

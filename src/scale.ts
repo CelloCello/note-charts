@@ -35,12 +35,22 @@ export function scale(chart: Chart, focus: boolean) {
       : fixed
         ? 25
         : Math.ceil(target / magnitude) * magnitude;
-  let bottom = low < high ? Math.floor(low / step) * step : 0;
+  // At machine precision a rounded step can produce repeated tick positions
+  // or a lower bound above the minimum. Use representable points instead.
+  if (low > 0 && low < high && step <= high * Number.EPSILON * 4) {
+    const ticks = Array.from(
+      new Set([low, low + target, low + 2 * target, low + 3 * target, high]),
+    );
+    return { sums, ticks, bottom: low, top: high };
+  }
+  let bottom = low < high ? Math.min(low, Math.floor(low / step) * step) : 0;
   const count = Math.ceil((high - bottom) / step);
   if (bottom > 0 && count < 4) bottom = Math.max(0, bottom - step);
   const ticks = Array.from(
     { length: Math.ceil((high - bottom) / step) + 1 },
     (_, i) => bottom + i * step,
   );
-  return { sums, ticks, bottom, top: ticks[ticks.length - 1] };
+  const last = ticks.length - 1;
+  ticks[last] = Math.max(ticks[last], high);
+  return { sums, ticks, bottom, top: ticks[last] };
 }

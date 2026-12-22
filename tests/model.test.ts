@@ -150,3 +150,46 @@ it("only zooms on request and keeps flat data on a nonempty scale", () => {
     1690,
   );
 });
+
+it.each(["line", "grouped", "stacked"] as const)(
+  "checks explicit units across every %s series",
+  (kind) => {
+    const parse = (...headers: string[]) =>
+      parseTable(kind, [
+        ["Date", ...headers],
+        ...["1", "2"].map((d) => [d, ...headers.map(() => "10")]),
+      ]);
+    for (const headers of [
+      ["Cost (USD)", "Cost (TWD)"],
+      ["A (kg)", "B（min）"],
+      ["A (mW)", "B (MW)"],
+      ["A", "B (kg)", "C (g)"],
+      ["A (kg)", "B (kg)", "C (g)"],
+    ])
+      expect(parse(...headers)).toBeNull();
+    for (const headers of [
+      ["A", "B"],
+      ["A (kg)", "B（ kg ）"],
+      ["甲（分鐘）", "乙 (分鐘)"],
+      ["A (%)", "B（％）"],
+      ["A (mm:ss)", "B（mm:ss）"],
+    ])
+      expect(parse(...headers)).not.toBeNull();
+  },
+);
+it.each([
+  ["1.000000000000001", "1.000000000000002"],
+  ["1", "1.0000000000000002"],
+  ["9007199254740990", "9007199254740991"],
+])("keeps focused ticks distinct and bounded for %s to %s", (a, b) => {
+  const chart = parseTable("line", [
+    ["Day", "X"],
+    ["1", a],
+    ["2", b],
+  ])!;
+  const { ticks, top, bottom } = scale(chart, true);
+  expect(top).toBeGreaterThanOrEqual(Number(b));
+  expect(bottom).toBeLessThanOrEqual(Number(a));
+  expect(ticks.length).toBeGreaterThan(1);
+  expect(ticks.every((tick, i) => !i || tick > ticks[i - 1])).toBe(true);
+});

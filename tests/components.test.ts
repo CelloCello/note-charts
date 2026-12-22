@@ -144,3 +144,61 @@ it.each([
   expect(panel).toBeUndefined();
   expect(outer.innerHTML).toBe(original);
 });
+
+it.each(["", "<p>"])(
+  "counts nested tasks with parent wrapper %s",
+  async (open) => {
+    const close = open ? "</p>" : "";
+    const { outer, panel } = render(
+      "progress",
+      `<ul>
+  <li>${open}<input type="checkbox">Chapter${close}</li>
+  <li>${open}<input type="checkbox">Revision${close}<ul>
+    <li><input type="checkbox" checked>Vocabulary</li>
+    <li><input type="checkbox" checked>Grammar</li>
+  </ul></li></ul>`,
+    );
+    document.body.replaceChildren(outer);
+    const amount = () => panel.querySelector(".nc-amount")?.textContent;
+    expect(amount()).toBe("2 / 4");
+    const parent = outer.querySelector("input")!;
+    parent.click();
+    expect(amount()).toBe("3 / 4");
+    parent.click();
+    expect(amount()).toBe("2 / 4");
+    const replacement = document.createElement("input");
+    replacement.type = "checkbox";
+    replacement.checked = true;
+    parent.replaceWith(replacement);
+    await Promise.resolve();
+    expect(amount()).toBe("3 / 4");
+    cleanup(panel);
+    replacement.click();
+    await Promise.resolve();
+    expect(amount()).toBe("3 / 4");
+  },
+);
+it("counts a loose task list with no nested tasks", () => {
+  const { panel } = render(
+    "progress",
+    "<ul><li><p><input type=checkbox checked>First</p></li><li><p><input type=checkbox>Second</p></li></ul>",
+  );
+  expect(panel?.querySelector(".nc-amount")?.textContent).toBe("1 / 2");
+});
+it("updates when an editor consumes bubbling task events", async () => {
+  const { panel, outer } = render(
+    "progress",
+    "<ul><li><p><input type=checkbox>Read</p></li></ul>",
+  );
+  document.body.replaceChildren(outer);
+  const box = outer.querySelector("input")!;
+  for (const event of ["change", "click"])
+    box.addEventListener(event, (e) => e.stopPropagation());
+  box.click();
+  await Promise.resolve();
+  expect(panel.querySelector(".nc-percent")?.textContent).toBe("100%");
+  box.click();
+  await Promise.resolve();
+  expect(panel.querySelector(".nc-percent")?.textContent).toBe("0%");
+  cleanup(panel);
+});

@@ -1,10 +1,14 @@
 export type Kind =
   "line" | "bar" | "donut" | "vertical" | "grouped" | "stacked";
 export type Unit = "percent" | "duration" | "number";
-function unitOf(header: string): Unit {
-  if (/[%％][)）]?$/.test(header)) return "percent";
-  if (/mm:ss[)）]?$/.test(header)) return "duration";
-  return "number";
+// Compare explicit suffixes, never the localized series names. Preserve
+// case because units such as mW and MW are different.
+function suffix(header: string): string {
+  const match = /[(（]([^()（）]+)[)）]$/.exec(header);
+  const text = match?.[1].trim() ?? header;
+  if (/[%％]$/.test(text)) return "%";
+  if (/mm:ss$/.test(text)) return "mm:ss";
+  return match ? text : "";
 }
 
 export interface Chart {
@@ -52,8 +56,15 @@ export function parseTable(kind: Kind, cells: string[][]): Chart | null {
     max < 1e-12
   )
     return null;
-  const unit = unitOf(head[1]);
-  if (head.slice(2).some((h) => unitOf(h) !== unit)) return null;
+  const units = head.slice(1).map(suffix);
+  if (new Set(units.filter(Boolean)).size > 1) return null;
+  const unit: Unit = units.includes("%")
+    ? "percent"
+    : units.includes("mm:ss")
+      ? "duration"
+      : "number";
+  // Formatting changes every value, so special units must be explicit on all series.
+  if (unit !== "number" && units.includes("")) return null;
   if (unit === "duration" && num.flat().some((n) => !Number.isInteger(n)))
     return null;
   if (unit === "percent" && kind === "donut" && Math.abs(total - 100) > 1e-9)

@@ -50,29 +50,48 @@ function taskProgress(
   list: HTMLElement,
   zh: boolean,
 ): Dispose | null {
-  const inputs = Array.from(
-    list.querySelectorAll<HTMLInputElement>("li > input[type=checkbox]"),
-  );
-  if (!inputs.length) return null;
+  // Loose lists wrap the task checkbox in a paragraph. Each parent and
+  // subtask contributes exactly once, even when Obsidian replaces a node.
+  const tasks = () =>
+    list.querySelectorAll<HTMLInputElement>(
+      "li > input[type=checkbox], li > p:first-of-type > input[type=checkbox]",
+    );
+  if (!tasks().length) return null;
   const meter = progressMeter(panel, zh ? "任務" : "Tasks");
   panel.setAttribute("aria-live", "polite");
   const update = () => {
+    const inputs = Array.from(tasks());
+    panel.hidden = inputs.length === 0;
+    if (panel.hidden) return;
     const done = inputs.filter((input) => input.checked).length;
     meter(done, inputs.length, zh ? "已完成" : "Completed");
   };
   update();
-  list.addEventListener("change", update);
+  // Live Preview can consume a checkbox event without changing the HTML
+  // attribute. Read the final checked property after native click handling.
+  const afterClick = (event: MouseEvent) => {
+    if (
+      event.target instanceof list.ownerDocument.defaultView!.HTMLInputElement
+    )
+      queueMicrotask(() => {
+        if (panel.parentElement) update();
+      });
+  };
+  list.addEventListener("click", afterClick, true);
+  list.addEventListener("change", update, true);
   // Obsidian may update a task attribute without dispatching a change event.
   const Observer = list.ownerDocument.defaultView!.MutationObserver;
   const observer = new Observer(update);
   observer.observe(list, {
+    childList: true,
     attributes: true,
     subtree: true,
     attributeFilter: ["data-task", "checked"],
   });
   return () => {
     observer.disconnect();
-    list.removeEventListener("change", update);
+    list.removeEventListener("click", afterClick, true);
+    list.removeEventListener("change", update, true);
   };
 }
 

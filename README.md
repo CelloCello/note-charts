@@ -41,6 +41,7 @@ Copy a block into a note. Use Reading view or move the cursor outside the callou
 [See all 15 examples](examples/gallery.md). To add a caption, put a short paragraph before the table with a quoted blank line on either side.
 
 - Use `[!bar-chart|vertical]` for a single series. Use `[!bar-chart|grouped]` to compare 2–3 series in the same unit. Use `[!bar-chart|stacked]` only when those series form an additive breakdown. All three accept 1–9 rows.
+- Put units at the end of numeric headers, e.g. `Before (kg)` and `After (kg)`. For lines and grouped or stacked bars, conflicting parenthesized units leave the table visible. Units are case-sensitive (`mW` and `MW` differ). Plain series names are supported. The plugin does not infer or convert units.
 - End each numeric header with `(%)` or `（%）` for percentages. Enter `38` for 38%. Bars use a ceiling of 100 when all values or stack totals fit that range. A percentage donut must add up to 100 or the table stays visible.
 - For `Time (mm:ss)`, enter whole seconds. The value `1540` appears as `25:40`. Lines start at zero by default. Use `[!line-chart|focus]` for small changes. A nonzero baseline is explicitly labeled.
 - Tap, hover or focus a line or column plot and use the arrow keys to inspect full labels and values. The x-axis shortens long labels and skips crowded ticks.
@@ -98,7 +99,7 @@ Use one list or table in each callout. Labels and column names can be in any lan
 | `[!cards]` | Bullets beginning with `**Label** Value`. Add a nested bullet for context. |
 | `[!steps]` | A numbered list starting at 1. For short instructions use the horizontal variant below. |
 | `[!timeline]` | Bullets beginning with a bold date or phase. The order is preserved. |
-| `[!progress]` | Native checkbox tasks inside the callout, or a table ordered by item, current, target and optional unit. Current must be nonnegative, target positive. The fill stops at 100% and the actual value remains visible. |
+| `[!progress]` | Native checkbox tasks inside the callout (each parent and subtask counts once, with or without blank lines), or a table ordered by item, current, target and optional unit. Current must be nonnegative, target positive. The fill stops at 100% and the actual value remains visible. |
 | `[!compare]` | One criterion column followed by two or three alternatives. Narrow panes repeat the option names. |
 
 ```markdown

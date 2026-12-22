@@ -6,35 +6,9 @@ import {
 } from "obsidian";
 import { aiSettings, copyPrompt } from "./ai-settings";
 import { ViewPlugin } from "@codemirror/view";
-import type { EditorView, ViewUpdate } from "@codemirror/view";
+import { ChartEditor } from "./editor";
 import { enhance, cleanup } from "./callouts";
 
-class ChartEditor {
-  private readonly root: HTMLElement;
-  private readonly win: Window;
-  private frame?: number;
-  constructor(view: EditorView) {
-    this.root = view.contentDOM;
-    this.win = view.dom.ownerDocument.defaultView!;
-    this.schedule();
-  }
-  update(update: ViewUpdate) {
-    if (update.viewportChanged) this.schedule();
-  }
-  private schedule() {
-    if (this.frame != null) return;
-    this.frame = this.win.requestAnimationFrame(() => {
-      this.frame = undefined;
-      enhance(this.root);
-    });
-  }
-  destroy() {
-    if (this.frame != null) this.win.cancelAnimationFrame(this.frame);
-    this.root
-      .querySelectorAll(".nc-ready > .callout-content > .nc-chart")
-      .forEach(cleanup);
-  }
-}
 export default class NoteCharts extends Plugin {
   animations = true;
   get chinese() {
@@ -57,7 +31,15 @@ export default class NoteCharts extends Plugin {
     await this.saveData({ animations: enabled });
   }
   async onload() {
-    this.animations = (await this.loadData())?.animations !== false;
+    const data: unknown = await this.loadData();
+    if (
+      data &&
+      typeof data === "object" &&
+      "animations" in data &&
+      typeof data.animations === "boolean"
+    ) {
+      this.animations = data.animations;
+    }
     this.motion(this.animations);
     this.register(() => this.motion(false));
     this.registerEvent(

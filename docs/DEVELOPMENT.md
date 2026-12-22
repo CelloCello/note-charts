@@ -18,6 +18,8 @@ npm run package
 | `npm run check` | ESLint、格式檢查、測試、TypeScript 型別檢查、正式建置 |
 | `npm run package` | 執行全部檢查，再將安裝檔及 ZIP 輸出至 dist/ |
 
+`npm run lint` 以 [Obsidian 官方推薦規則](https://github.com/obsidianmd/eslint-plugin) 檢查 `src/`、`manifest.json`、`package.json` 和 `LICENSE`，測試檔使用 TypeScript ESLint。CI 的 `npm run package` 包含此檢查。使用 ESLint 10 時，官方套件 0.6.0 的部分間接相依套件仍宣告 ESLint 9，npm 預設安裝會出現 peer dependency 警告，啟用 strict-peer-deps 可能無法安裝。
+
 開發監看與正式建置會寫到同一個 main.js，打包前請停止監看。套件不自動部署。請把建置好的三個檔案複製到獨立測試 Vault 的設定目錄下 `plugins/note-charts/`，重新載入外掛。測試用筆記可複製 [practice.md](../examples/practice.md)。
 
 ## 設計
@@ -26,7 +28,8 @@ npm run package
 - `src/scale.ts` 計算共用刻度、時間及百分比格式。用 [gallery.md](../examples/gallery.md) 驗證各排列與標籤，刻度需完整落在 SVG 範圍內。
 - `src/render.ts` 用目前視窗的 Document 建立 SVG 與 HTML。標籤透過 textContent 輸出，無需外部繪圖服務。
 - `src/callouts.ts` 針對指定 Callout 找到單一表格或清單。圖表完成後才隱藏原表，按鈕可切換。重複呼叫不插入第二張圖，清理時恢復表格。
-- `src/main.ts` 註冊 Markdown 後處理器，並在 Live Preview 編輯器建立與 viewport 變動時，於下一個 animation frame 補查已存在的 Callout。這涵蓋先建立編輯器、後載入外掛的順序。卸載時取消待執行的工作並清理圖表。
+- `src/main.ts` 驗證動畫設定，註冊 Markdown 後處理器及編輯器擴充。
+- `src/editor.ts` 在 Live Preview 初始化、可視範圍變動或新增 Callout 與其清單、表格時，合併至下一幀補查。卸載時中斷觀察、取消排程並還原表格。
 - 建置保留 Obsidian 和 CodeMirror 為宿主提供的模組。除由 Obsidian 保存動畫偏好外，外掛不自行寫入檔案。無遙測、網路請求、外部 AI 依賴或金鑰。
 
 整合依賴 Obsidian 渲染後的 `.callout`、`.callout-content`、`data-callout` 與 table 結構。Obsidian 升級時需重新實測。開發型別版本與最低執行版本分開管理。
@@ -38,6 +41,13 @@ npm run package
 `src/ai-settings.ts` 使用原生設定群組，設定頁與命令面板共用 [PROMPT.md](PROMPT.md)。各語系均複製英文提示詞與 [VAULT-RULES.md](VAULT-RULES.md)，介面、通知與範例仍依 Obsidian 語言顯示。`src/integration.ts` 提供固定的本機連結指令與範例分段。原始碼只解析隨附的兩份 gallery，透過 Obsidian 的 MarkdownRenderer 在視窗中預覽。更新範例時保持中英文順序和下拉選單一致。
 
 在獨立 Vault 的桌面與手機模式確認四個按鈕、剪貼簿失敗時的手動複製、切換範例、切換到原始碼和關閉視窗。確認複製不修改 Vault，且停用外掛後可正常還原。安裝指令的測試使用暫存 HOME 和虛構的本機原始碼目錄。
+
+## 發布前回歸測試
+
+- 在獨立 Vault 的兩種檢視開啟 [任務與混合幣別](../examples/regression/tasks.md) 及 [刻度與單位](../examples/regression/axes.md)。
+- Mixed 和 Standard 都應為 2 / 4，Loose 為 1 / 2。勾選與取消 Mixed 的第一個父任務，確認 50% → 75% → 50%，其他區塊不變。
+- Costs 和 Different 維持原表，Same 合計 55。編輯 Same 的 25 為 47 再還原，確認合計 55 → 77 → 55。Near 的刻度須相異且遞增，縱軸起點要與最下方標籤一致。
+- 在 Live Preview 編輯後停用與啟用外掛，觀察是否出現重複圖表、隱藏表格或過期數值。結束後比對兩份 Markdown 原文。
 
 ## 整合測試清單
 

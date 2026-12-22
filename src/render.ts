@@ -51,7 +51,7 @@ export function draw(
   const valueAt = (i: number, j: number) =>
     formatValue(num[i][j], unit, rows[i][j + 1]);
   const labelOf = (h: string) =>
-    h.replace(/\s*[(（](?:[%％]|mm:ss)[)）]$/, "") || h;
+    h.replace(/\s*[(（]\s*(?:[%％]|mm:ss)\s*[)）]$/, "") || h;
   if (kind !== "bar" && kind !== "donut") {
     const labels = head.slice(1).map(labelOf);
     const keys = add(area, "div", "nc-legend");
@@ -67,7 +67,13 @@ export function draw(
     });
     svg(graph, "title", {}, title);
     const { ticks, bottom, top, sums } = scale(chart, focus);
-    const tickLabels = ticks.map((v) => formatValue(v, unit));
+    const rounded = ticks.map((v) => formatValue(v, unit));
+    // Keep ordinary axes compact. Fall back to the shortest round-trip
+    // representation when rounding merges distinct ticks on a focused axis.
+    const tickLabels =
+      new Set(rounded).size === ticks.length
+        ? rounded
+        : ticks.map((v) => formatValue(v, unit, String(v)));
     const left = Math.min(
       96,
       Math.max(34, ...tickLabels.map((v) => v.length * 8 + 12)),
@@ -197,8 +203,7 @@ export function draw(
       guide.setAttribute("x2", String(x(i)));
       const note =
         bottom > 0
-          ? (zh ? " · 縱軸起點 " : " · Axis starts at ") +
-            formatValue(bottom, unit)
+          ? (zh ? " · 縱軸起點 " : " · Axis starts at ") + tickLabels[0]
           : "";
       const sum = stacked
         ? (zh ? " · 合計 " : " · Total ") + formatValue(sums[i], unit)

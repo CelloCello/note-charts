@@ -2,9 +2,10 @@
 
 ## 本機建置
 
-建議用 Node.js 22 LTS（至少 22.14）與 npm。從儲存庫根目錄執行下列指令。
+建議用 Node.js 24（見 `.nvmrc`）與 npm。從儲存庫根目錄執行下列指令。
 
 ```sh
+# 使用 nvm 時先執行 nvm use
 npm ci
 npm run package
 ```

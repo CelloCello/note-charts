@@ -64,4 +64,4 @@ Render a Markdown table as a line, bar or donut chart in Obsidian. The original 
 
 ## 開發與授權
 
-使用 Node.js 22.14 以上，執行 `npm ci`、`npm run package`。[變更紀錄](CHANGELOG.md)列出與 PoC 的差異。目前保留所有權利，公開散布前需確認[授權](LICENSE)。
+使用 Node.js 24（有 nvm 可先執行 `nvm use`），執行 `npm ci`、`npm run package`。[變更紀錄](CHANGELOG.md)列出與 PoC 的差異。目前保留所有權利，公開散布前需確認[授權](LICENSE)。

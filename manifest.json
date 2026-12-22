@@ -1,7 +1,7 @@
 {
   "id": "note-charts",
   "name": "Note Charts",
-  "version": "0.2.0",
+  "version": "0.1.0",
   "minAppVersion": "1.15.0",
   "description": "Turn Markdown tables in callouts into line, bar and donut charts in Reading view and Live Preview.",
   "author": "Sero",

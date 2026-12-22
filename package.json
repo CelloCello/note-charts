@@ -1,6 +1,6 @@
 {
   "name": "note-charts",
-  "version": "0.2.0",
+  "version": "0.1.0",
   "private": true,
   "license": "UNLICENSED",
   "description": "Turn Markdown tables in callouts into line, bar and donut charts.",

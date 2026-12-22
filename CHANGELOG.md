@@ -1,12 +1,11 @@
 # Changelog
 
-## 0.2.0 — 2026-12-22
+## 0.1.0 — Initial private build
 
-- 將 ChartLab 原型整理成獨立的 TypeScript 外掛，加入測試、建置、安裝包和 CI。
-- 外掛識別碼改為 `note-charts`。已安裝 `note-charts-poc` 的測試庫應先停用舊版。筆記語法不變。
-- 支援折線圖左右方向鍵選取、原表展開、資料檢查和中英文切換按鈕。
-- 保留 0.1.1 對 Live Preview 載入時序的修正。
+- Render line, horizontal bar and donut charts from Markdown tables in Obsidian callouts.
+- Show the source table on demand and restore it on unload. Leave unsupported data visible.
+- Support Reading view and Live Preview, including callouts already present when the editor extension loads.
+- Inspect individual line values with the pointer or arrow keys.
+- Include English and Traditional Chinese instructions, a sample note and guidance for AI-assisted writing.
 
-## 0.1.1 — ChartLab 原型
-
-- 在編輯器建立和可視範圍改變時補繪 Callout，卸載後還原表格。
+This is the first version of `note-charts`. Earlier ChartLab prototypes and local build numbers were never published. Disable `note-charts-poc` before installing this plugin. Existing Markdown needs no migration.

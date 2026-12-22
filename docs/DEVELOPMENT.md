@@ -39,4 +39,4 @@ npm run package
 5. 檢查淺色、深色、窄欄與浮動視窗。在 iOS 和 Android 實機驗證點選資料、垂直捲動、旋轉及文字縮放。
 6. 對照測試前後的 Markdown，確認外掛未改寫原文。不得將 Vault、個人資料或裝置設定提交到版本庫。
 
-0.2.0 在 macOS Obsidian 1.15.0 的 ChartLab 完成六輪兩種檢視切換、捲動、數值更新、表格切換、重載及停用後再啟用。測試前後原文一致。參考[閱讀畫面](reading.png)和[編輯畫面](live-preview.png)。Source mode、跨視窗、各種主題與手機實機仍需另驗。CI 只涵蓋自動化檢查和打包。
+首版的渲染程式在版本重編前，已於 macOS Obsidian 1.15.0 的 ChartLab 完成六輪兩種檢視切換、捲動、數值更新、表格切換、重載及停用後再啟用。測試前後原文一致。參考[閱讀畫面](reading.png)和[編輯畫面](live-preview.png)。Source mode、跨視窗、各種主題與手機實機仍需另驗。CI 只涵蓋自動化檢查和打包。

@@ -4,7 +4,7 @@
 
 ## 公開前
 
-- 由擁有人確認名稱、作者、著作權和散布條款。目前 `LICENSE` 保留所有權利，`package.json` 為 private 且標示 UNLICENSED。若決定開源，換成選定的授權並同步更新中繼資料和 README。公開 GitHub 儲存庫不需要發布 npm 套件。
+- 確認作者與年份，並核對 [MIT 授權](../LICENSE)、兩份 README、`package.json` 與 `package-lock.json` 的根套件授權一致。建置時會將完整授權加入 `main.js` 開頭，請一併核對 ZIP 內的檔案。保留 `private: true` 可避免誤發到 npm。
 - 重新檢查 [開發者政策](https://docs.obsidian.md/community-directory/developer-policies)、[上架要求](https://docs.obsidian.md/community-directory/submission-requirements-for-plugins) 和 [官方送審流程](https://docs.obsidian.md/plugins/releasing/submit-plugin)。確認名稱與 ID 可用，尚未預留 `note-charts`。若調整 ID，需同步修改腳本、文件與安裝路徑，並提供遷移說明。
 - 完成[整合測試](DEVELOPMENT.md)與[行動版檢查](https://docs.obsidian.md/plugins/mobile)。依實測決定最低版本和 `isDesktopOnly`。檢查文件、截圖和 Git 歷史沒有私人資訊，提供公開的支援與問題回報方式。
 

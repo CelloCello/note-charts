@@ -2,6 +2,7 @@
 
 ## 0.1.0 — First release candidate (unpublished)
 
+- License Note Charts under MIT and include the license in the plugin bundle.
 - Add offline AI integration settings with an English writing prompt and AGENTS.md rules, a local Codex skill link command and a bilingual gallery with copyable Markdown.
 - Add cards, steps, timelines, progress and responsive comparisons. Horizontal steps adapt to narrow panes.
 - Add an animation preference with reduced motion support, alternate chart views, a copyable AI prompt and an optional Agent Skill.

@@ -19,6 +19,8 @@ if (
   throw Error("Git tag must equal manifest version");
 const watch = process.argv.includes("--watch");
 const options = {
+  // Community installs receive main.js separately from the source repository.
+  banner: { js: `/*!\n${readFileSync("LICENSE", "utf8").trim()}\n*/` },
   entryPoints: ["src/main.ts"],
   outfile: "main.js",
   bundle: true,

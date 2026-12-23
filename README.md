@@ -1,163 +1,175 @@
 # Note Charts
 
-**English** · [繁體中文](README.zh-TW.md)
+**Write the table once. See the trend as you read.** Note Charts turns Markdown tables and lists into charts, progress bars and step-by-step guides in Obsidian. Edit the note and the visuals update with it.
 
-Turn Markdown tables and lists into eight kinds of visuals in Reading view and Live Preview. Keep each fact in one place. The original note stays readable when the plugin is off.
+[繁體中文](README.zh-TW.md) · [Install](#install) · [Try it](#try-it) · [15 examples](examples/gallery.en.md) · [Writing with AI](#writing-with-ai)
 
-**0.1.0 · Unpublished** · [Install](#install) · [Chart syntax](#chart-syntax) · [Chart example](examples/practice.md) · [More components](examples/components.md) · [AI writing guide in Chinese](docs/AI-WRITING.md)
+![One Obsidian note in Source mode and Reading view. Speaking overtakes listening in week six, and two of three practice tasks are complete.](docs/screenshots/en/weekly-practice.png)
 
-![Two lines compare listening and speaking practice over eight weeks in Reading view](docs/reading.png)
+[Open the sample note](examples/weekly-practice.md) · [Dark mode](docs/screenshots/en/dark.png) · [Mobile preview](docs/screenshots/en/mobile.png)
 
-[See the same note in Live Preview](docs/live-preview.png)
+## Try it
+
+**When did speaking practice overtake listening?** Paste this sample into a note after [installing Note Charts](#install). Switch to **Reading view**, or move the cursor outside the callout in **Live Preview**.
+
+```markdown
+> [!line-chart] Minutes per week
+>
+> | Week | Speaking | Listening |
+> | --- | ---: | ---: |
+> | W1 | 10 | 45 |
+> | W2 | 20 | 40 |
+> | W3 | 15 | 50 |
+> | W4 | 35 | 45 |
+> | W5 | 40 | 50 |
+> | W6 | 55 | 45 |
+
+> [!progress] Next session
+>
+> - [x] Pick a short interview
+> - [x] Record a summary
+> - [ ] Listen for pauses
+```
+
+The lines cross between weeks five and six. Change `55` to `35` and the crossing disappears. Check the last task to take the progress bar from **66.7% to 100%**.
+
+Choose **Show data** to inspect the table, or **Bar chart** to compare individual weeks. Switching views leaves the Markdown alone. Checking a task uses Obsidian’s normal task editing. Disable the plugin and the table and checklist remain readable.
+
+## Choose a visual
+
+Use one table or list per callout. Keep the rest of your note in ordinary Markdown. You can write titles, headers and labels in any language.
+
+| What do you want to show? | Callout | What to write |
+| --- | --- | --- |
+| A trend | `[!line-chart]` | 2–24 evenly spaced observations, 1–3 series |
+| A ranking | `[!bar-chart]` | 1–9 categories and one value each |
+| Parts of a whole | `[!donut-chart]` | 1–9 parts, omitting the total row |
+| Key facts | `[!cards]` | Bullets starting with `**Label** Value` |
+| A procedure | `[!steps]` | A numbered list starting at 1 |
+| A sequence of events | `[!timeline]` | Chronological bullets starting with `**Date**` |
+| Work in progress | `[!progress]` | Checkboxes or a table of goals |
+| A decision | `[!compare]` | One column for criteria and two or three for alternatives |
+
+![A study plan in Live Preview with three summary cards, a 15-minute review routine and weekly tasks.](docs/screenshots/en/live.png)
+
+Open **Settings → Note Charts → AI integration → View examples** to preview [all 15 layouts](examples/gallery.en.md). Select **View source** to see the Markdown, then **Copy Markdown** to use it in your note. All sample data is fictional.
+
+| Preview | Markdown |
+| --- | --- |
+| ![Line chart preview in the example browser](docs/screenshots/en/gallery.png) | ![Markdown source for the same example](docs/screenshots/en/source.png) |
+
+### Chart syntax
+
+<details>
+<summary><strong>Bar or donut?</strong> Try two ways to read the same study log.</summary>
+
+Which activity took the longest? Bars follow table order, so put the largest value first for a ranking.
+
+```markdown
+> [!bar-chart] Study time this week
+>
+> | Activity | Minutes |
+> | --- | ---: |
+> | Reading | 120 |
+> | Notes | 50 |
+> | Review | 30 |
+```
+
+What fraction went to reading? Change the callout type and the donut computes each share. Reading accounts for 120 of 200 minutes, or **60%**.
+
+```markdown
+> [!donut-chart] Study time this week
+>
+> | Activity | Minutes |
+> | --- | ---: |
+> | Reading | 120 |
+> | Notes | 50 |
+> | Review | 30 |
+```
+
+![Study time by activity in a donut chart, followed by three monthly goals.](docs/screenshots/en/donut.png)
+
+</details>
+
+<details>
+<summary><strong>Chart options, units and data limits</strong></summary>
+
+- Use `[!bar-chart|vertical]` for columns, `[!bar-chart|grouped]` to compare 2–3 series side by side, or `[!bar-chart|stacked]` for 2–3 mutually exclusive parts that add up. Each accepts 1–9 categories.
+- Lines start at zero. Use `[!line-chart|focus]` to inspect small differences. The chart identifies a shifted baseline. Tap or hover over a line or column, or focus the plot and use the arrow keys to read exact values.
+- Keep headers and row labels nonempty. Put units in headers, such as `Before (kg)`. Conflicting parenthesized units leave the table visible. Units are case-sensitive. Note Charts never converts them.
+- End every numeric header with `(%)` for percentages. Enter `38` for 38%. Percentage donuts must total 100. For `(mm:ss)` enter whole seconds, so `1540` displays as `25:40`.
+- Use plain, nonnegative numbers such as `12.5`. Omit thousands separators, currency symbols and exponents. The largest value must be between 10⁻¹² and 9,007,199,254,740,991. Missing, negative or all-zero data stays in the table.
+- For a caption, put a sentence above the table with a line containing only `>` on each side.
+
+</details>
+
+<details>
+<summary><strong>Steps, goals and narrow screens</strong></summary>
+
+```markdown
+> [!steps|horizontal] A 15-minute review
+>
+> 1. **Recall** List key terms for 3 minutes.
+> 2. **Test** Answer questions for 9 minutes.
+> 3. **Correct** Spend 3 minutes on gaps.
+```
+
+Horizontal steps stack vertically below 520 CSS pixels of available content width or above four items. Comparisons repeat option names on narrow screens.
+
+For task progress, each parent and subtask counts once, even with blank lines between them. For measured goals, use columns in this order — item, current value, target and optional unit. Current values must be nonnegative and targets positive. Exceeding a target fills the bar and shows the actual percentage.
+
+</details>
+
+## Writing with AI
+
+**Note Charts works offline.** It does not contact an AI service or upload your notes. If you already use an assistant, you can give it the same syntax you use by hand.
+
+1. Open **Settings → Note Charts → AI integration** and select **Copy prompt**, or run **Note Charts: Copy AI writing instructions** from the command palette.
+2. Paste the [prompt](docs/PROMPT.md) into your assistant with your material. Try asking, “Summarize my practice log in Spanish. Show the weekly trend and turn my next actions into a checklist.”
+3. Paste the result into Obsidian and check the values against your source.
+
+[Desktop settings](docs/screenshots/en/settings.png) · [Mobile settings](docs/screenshots/en/mobile-settings.png)
+
+<details>
+<summary><strong>Set up an agent for repeated use</strong></summary>
+
+**Copy AGENTS.md rules** gives you a [short snippet](docs/VAULT-RULES.md) to review and merge into your vault’s instructions. The prompt and rules are in English and ask the assistant to follow your preferred writing language. The interface and examples use Traditional Chinese for Chinese locales and English otherwise.
+
+**Copy install command** is optional. Review the [Codex skill](skills/note-charts/SKILL.md) and command before running it from a trusted copy of this source repository on macOS or Linux. The plugin ZIP alone does not include the skill.
+
+The command links `skills/note-charts` to `~/.agents/skills/note-charts` for your user account. Existing installations are preserved. Keep the source directory in place. Changes to the skill there apply to the linked installation. The plugin copies the command to your clipboard. You decide when to run it or edit your instructions.
+
+</details>
 
 ## Install
 
-Requires Obsidian 1.15.0 or later. The renderer was tested in a separate vault on macOS with Obsidian 1.15.0. Mobile loading is enabled, but iOS and Android devices still need testing. The plugin is available for manual installation only.
+**0.1.0 · Manual installation · Obsidian 1.15.0 or later**
 
-1. Extract `dist/note-charts-0.1.0.zip`. If you have the source repository, [build the ZIP](#build-from-source) first.
-2. Disable the old `note-charts-poc` prototype if present. Close the vault and copy the extracted `note-charts` folder into `plugins/` under the device's active configuration folder (default `.obsidian`).
-3. Reopen the vault. Under **Settings → Community plugins**, allow trusted community plugins and enable **Note Charts**.
-4. Try the line chart below. If desktop and mobile use different configuration folders, install and enable the plugin in each. When syncing files, check that hidden folders and the three file types below are included.
+1. Extract `note-charts-0.1.0.zip`. If you have the source code, [build the ZIP](#build-from-source) first.
+2. Close the vault and copy the extracted `note-charts` folder into `.obsidian/plugins/`. Use your device’s active configuration folder if different.
+3. Reopen the vault. In **Settings → Community plugins**, allow community plugins if needed and enable **Note Charts**.
 
-```text
-<vault>/<config-folder>/plugins/note-charts/
-├── main.js
-├── manifest.json
-└── styles.css
-```
+If your devices use separate configuration folders, install the plugin in each one. Screenshots show Obsidian 1.15.0 on macOS and its mobile emulator. Physical iOS and Android devices still need testing.
 
-To update, disable the plugin, back up those three files, replace them and reopen the vault. Restore the backup to roll back. To uninstall, disable the plugin and remove only its `note-charts` folder. Your notes stay intact.
+<details>
+<summary><strong>Updates, preferences and troubleshooting</strong></summary>
 
-## Chart syntax
+- If the plugin is missing, check that `main.js`, `manifest.json` and `styles.css` sit directly inside `plugins/note-charts/`. Disable the old `note-charts-poc` prototype if installed.
+- To update, disable the plugin, back up and replace those three files, then enable it again. Keep `data.json` for your preferences. To uninstall, disable the plugin and remove only its folder.
+- To turn off animations, go to **Settings → Note Charts → Enable animations**. The system’s reduced motion preference takes priority.
+- If you only see a table, check the quote markers, blank line, column counts and units. Source mode always shows Markdown. In Live Preview, move the cursor outside the callout.
 
-Copy a block into a note. Use Reading view or move the cursor outside the callout in Live Preview. Choose **Show data** to inspect the underlying table. Edit the Markdown to change the chart. All numbers below are fictional.
-
-| Callout | Best for | Data rows | Numeric columns |
-| --- | --- | ---: | ---: |
-| `[!line-chart]` | Trends over regular intervals | 2–24 | 1–3 |
-| `[!bar-chart]` | Comparing categories | 1–9 | 1 |
-| `[!donut-chart]` | Shares of one total | 1–9 | 1 |
-
-[See all 15 examples](examples/gallery.md). To add a caption, put a short paragraph before the table with a quoted blank line on either side.
-
-- Use `[!bar-chart|vertical]` for a single series. Use `[!bar-chart|grouped]` to compare 2–3 series in the same unit. Use `[!bar-chart|stacked]` only when those series form an additive breakdown. All three accept 1–9 rows.
-- Put units at the end of numeric headers, e.g. `Before (kg)` and `After (kg)`. For lines and grouped or stacked bars, conflicting parenthesized units leave the table visible. Units are case-sensitive (`mW` and `MW` differ). Plain series names are supported. The plugin does not infer or convert units.
-- End each numeric header with `(%)` or `（%）` for percentages. Enter `38` for 38%. Bars use a ceiling of 100 when all values or stack totals fit that range. A percentage donut must add up to 100 or the table stays visible.
-- For `Time (mm:ss)`, enter whole seconds. The value `1540` appears as `25:40`. Lines start at zero by default. Use `[!line-chart|focus]` for small changes. A nonzero baseline is explicitly labeled.
-- Tap, hover or focus a line or column plot and use the arrow keys to inspect full labels and values. The x-axis shortens long labels and skips crowded ticks.
-
-### Line
-
-```markdown
-> [!line-chart] Speaking practice increased by 15 minutes in two weeks
->
-> | Week | Speaking (min) | Listening (min) |
-> | --- | ---: | ---: |
-> | W1 | 30 | 60 |
-> | W2 | 35 | 55 |
-> | W3 | 45 | 50 |
-```
-
-Points are evenly spaced in row order. The last point is selected initially. Move the pointer across the plot or focus it and use the left and right arrow keys.
-
-### Bar
-
-```markdown
-> [!bar-chart] Listening took the most time this week
->
-> | Activity | Minutes |
-> | --- | ---: |
-> | Listening | 50 |
-> | Speaking | 45 |
-> | Reading | 30 |
-```
-
-Bars follow table order. Order the rows by value for a ranking, or preserve a meaningful sequence.
-
-### Donut
-
-```markdown
-> [!donut-chart] Speaking accounted for 36% of practice time
->
-> | Activity | Minutes |
-> | --- | ---: |
-> | Listening | 50 |
-> | Speaking | 45 |
-> | Reading | 30 |
-```
-
-The plugin divides each value by the sum of all rows. Use mutually exclusive parts of the whole and omit the total row. Choose either a bar chart or a donut chart for the same data according to the question.
-
-## Cards, steps, timelines, progress and comparisons
-
-[Full example](examples/components.md) · [Reading view](docs/screenshots/desktop.png) · [Live Preview](docs/screenshots/live.png) · [Narrow pane](docs/screenshots/small1.png)
-
-Use one list or table in each callout. Labels and column names can be in any language.
-
-| Callout | Source |
-| --- | --- |
-| `[!cards]` | Bullets beginning with `**Label** Value`. Add a nested bullet for context. |
-| `[!steps]` | A numbered list starting at 1. For short instructions use the horizontal variant below. |
-| `[!timeline]` | Bullets beginning with a bold date or phase. The order is preserved. |
-| `[!progress]` | Native checkbox tasks inside the callout (each parent and subtask counts once, with or without blank lines), or a table ordered by item, current, target and optional unit. Current must be nonnegative, target positive. The fill stops at 100% and the actual value remains visible. |
-| `[!compare]` | One criterion column followed by two or three alternatives. Narrow panes repeat the option names. |
-
-```markdown
-> [!steps|horizontal] Review a recording
->
-> 1. **Listen** Mark pauses.
-> 2. **Retell** Hide the transcript.
-> 3. **Check** Identify missed details.
-```
-
-Horizontal steps stack below 520 CSS pixels of available callout content or above four items. Keep long instructions vertical. Use Mermaid for Gantt charts.
-
-## Views, settings and AI
-
-- Switch a line or donut chart to bars, or a comparison to the original table. View changes stay local to the rendered block. Checking a task uses Obsidian’s normal Markdown editing behavior.
-- **Settings → Note Charts → Enable animations** is on by default. Turning it off applies immediately. System reduced motion always wins. The preference is saved in the active configuration folder as `plugins/note-charts/data.json`. Keep this file when updating.
-- **Note Charts: Copy AI writing instructions** copies only the built-in [English prompt](docs/PROMPT.md). The command does not read note text or send data to a service. The optional [Agent Skill](skills/note-charts/SKILL.md) is separate from the plugin. Install the complete `skills/note-charts/` folder using your agent’s skill manager.
-
-### AI integration
-
-[Desktop settings](docs/screenshots/setting.png) · [Mobile emulation](docs/screenshots/setting-mobile.png) · Screenshots in Traditional Chinese.
-
-Open **Settings → Note Charts → AI integration**. The interface and examples follow Obsidian’s language (Traditional Chinese for Chinese locales, English otherwise). The prompt and [vault rules](docs/VAULT-RULES.md) are always in English. They instruct the AI to use your preferred language for the note, including chart labels and table headers, while preserving callout syntax.
-
-All examples and text are bundled for offline use. If the clipboard is unavailable, a dialog shows selectable text for manual copying.
-
-| Button | How to use it |
-| --- | --- |
-| Copy prompt | Paste the same instructions as the command palette action into a chat, then supply your own material. |
-| Copy install command | Review the command and skill, then run it from a trusted **Note Charts source checkout** on macOS or Linux. It links `skills/note-charts` to `~/.agents/skills/note-charts` for all Codex projects under that user account. |
-| Copy AGENTS.md rules | Review and merge the snippet into your vault’s `AGENTS.md`, skipping rules you already have. |
-| View examples | Browse 15 [examples](examples/gallery.en.md) covering all eight components. Switch to the Markdown source or copy a complete callout. Data is fictional and sample tasks are read-only. |
-
-The install command requires the source tree with the skill, which is separate from the three-file plugin ZIP. Existing files, directories and symlinks are preserved. Keep the checkout in place. Changes to its skill apply to the linked installation. On mobile you can copy the command for use on your computer. The plugin never runs the command, accesses agent configuration or vault rules, or transmits notes.
-
-## Writing guidelines
-
-- Use a single table per callout. Start every line with `>` and leave a quoted blank line before the table. Keep headers and first-column labels nonempty.
-- Put units in headers. Use nonnegative numbers such as `0` and `12.5`. Leave out thousands separators, percent signs, currency symbols and exponent notation. The largest value must be between 10⁻¹² and 9,007,199,254,740,991. Missing values, all zeros, malformed rows and unsupported sizes leave the table visible when detected.
-- AI tools can use the same examples. Give the writer your vault conventions and a reason to choose a chart. Never invent missing measurements or duplicate the data in HTML. Rendering is local and requires no AI service or network access.
-
-## Troubleshooting
-
-- **Plugin missing** — Check the active configuration folder and file layout. Avoid a second nested `note-charts` folder.
-- **Only a table appears** — Try the line example unchanged. Check the quote markers, separator row, units, row limits and number format.
-- **Only the editor is affected** — Verify Live Preview is active and move the cursor out of the block. Source mode shows the Markdown. If the problem persists, capture the steps, app version, theme and a fictional example.
+</details>
 
 ## Build from source
 
-Use Node.js 24. With nvm, run `nvm use` in the repository first.
+With Node.js 24, run these commands at the repository root.
 
 ```sh
 npm ci
 npm run package
 ```
 
-This runs lint, formatting checks, tests, type checking and the build. The ZIP and the three individual installation files are written to `dist/`. No vault is modified.
+This runs lint, formatting checks, tests, type checking and the build. Find the ZIP and individual plugin files in `dist/`. Building leaves your vault untouched.
 
-[Development and testing (中文)](docs/DEVELOPMENT.md) · [Release checklist (中文)](docs/RELEASE.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)
-
-All rights reserved. No public license has been granted.
+[Changelog](CHANGELOG.md) · [Development notes (中文)](docs/DEVELOPMENT.md) · [Release checklist (中文)](docs/RELEASE.md) · [MIT License](LICENSE) © 2026 Sero

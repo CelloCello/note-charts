@@ -2,7 +2,7 @@
   "name": "note-charts",
   "version": "0.1.0",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "description": "Turn Markdown tables and lists into charts, cards, steps, timelines, progress bars and comparisons in Reading view and Live Preview.",
   "author": "Sero",
   "type": "module",

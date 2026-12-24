@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — First release candidate (unpublished)
+## [0.1.0](https://github.com/CelloCello/note-charts/releases/tag/0.1.0) — 2026-12-24
 
 - License Note Charts under MIT and include the license in the plugin bundle.
 - Add offline AI integration settings with an English writing prompt and AGENTS.md rules, a local Codex skill link command and a bilingual gallery with copyable Markdown.

@@ -1,6 +1,6 @@
 # 發布與上架清單
 
-目前只供本機測試。GitHub Actions 僅執行檢查並保存建置產物，沒有發布權限。使用者可在上架前手動安裝 ZIP。
+GitHub Actions 僅執行檢查並保存建置產物，沒有發布權限。使用者可在上架前手動安裝 ZIP。
 
 ## 公開前
 
@@ -11,7 +11,7 @@
 ## 首版素材
 
 - [英文上架文案、圖示與 8 張截圖](listing/README.md)供目錄使用。圖示以 SVG 為來源，另備 PNG。登入後確認圖示欄位支援的格式，依目錄介面選擇分類。上傳前再次檢查尺寸、測試資料和行動版說明。
-- [0.1.0 發布說明草稿](releases/0.1.0.md)供 GitHub Release 使用。建立公開儲存庫後，啟用 Issues、確認兩個表單，並依 [SECURITY.md](../SECURITY.md) 啟用 GitHub 私密漏洞通報。
+- [0.1.0 發布說明](releases/0.1.0.md)供 GitHub Release 使用。建立公開儲存庫後，啟用 Issues、確認兩個表單，並依 [SECURITY.md](../SECURITY.md) 啟用 GitHub 私密漏洞通報。
 - 確認最終儲存庫網址後，在中英文 README 加入實際的 Release 下載連結。發布時同步更新 CHANGELOG 的日期與未發布標記，並驗證下載和安裝。正式上架後再補上目錄安裝入口。
 - 若已有目錄管理頁，可在發布前以 **Review branch** 預先檢查指定分支或提交。詳見[官方審查說明](https://docs.obsidian.md/community-directory/manage-entry)。
 

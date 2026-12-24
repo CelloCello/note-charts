@@ -4,7 +4,7 @@
 
 Your data stays in the note. Disable the plugin and the same table and checklist are still readable. Everything works offline, with no AI account required.
 
-[繁體中文](README.zh-TW.md) · [Install](#install) · [Try it](#try-it) · [15 examples](examples/gallery.en.md) · [Writing with AI](#writing-with-ai)
+[繁體中文](README.zh-TW.md) · **[Download 0.1.0](https://github.com/CelloCello/note-charts/releases/download/0.1.0/note-charts-0.1.0.zip)** · [Install](#install) · [Try it](#try-it) · [15 examples](examples/gallery.en.md) · [Writing with AI](#writing-with-ai)
 
 ![The same Obsidian note in Source mode and Reading view, with a table rendered as a line chart and a checklist as a progress bar.](docs/screenshots/en/weekly-practice.png)
 
@@ -157,7 +157,7 @@ The command links `skills/note-charts` to `~/.agents/skills/note-charts` for you
 
 **0.1.0 · Manual installation · Obsidian 1.15.0 or later**
 
-1. [Build the plugin](#build-from-source) or use a copy of the plugin ZIP. Extract `note-charts-0.1.0.zip`.
+1. Download and extract [note-charts-0.1.0.zip](https://github.com/CelloCello/note-charts/releases/download/0.1.0/note-charts-0.1.0.zip). See the [release notes](https://github.com/CelloCello/note-charts/releases/tag/0.1.0) for details, or [build from source](#build-from-source).
 2. Close the vault and copy the extracted `note-charts` folder into `.obsidian/plugins/`. Use your device’s active configuration folder if different.
 3. Reopen the vault. In **Settings → Community plugins**, allow community plugins if needed and enable **Note Charts**.
 

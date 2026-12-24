@@ -4,7 +4,7 @@
 
 資料都在原本的筆記裡。停用外掛後，表格和清單依然可讀。外掛可離線使用，無需 AI 帳號。
 
-[English](README.md) · [安裝](#安裝) · [動手試試](#動手試試) · [15 個範例](examples/gallery.md) · [用 AI 寫筆記](#用-ai-寫筆記)
+[English](README.md) · **[下載 0.1.0](https://github.com/CelloCello/note-charts/releases/download/0.1.0/note-charts-0.1.0.zip)** · [安裝](#安裝) · [動手試試](#動手試試) · [15 個範例](examples/gallery.md) · [用 AI 寫筆記](#用-ai-寫筆記)
 
 ![同一篇筆記，左邊是 Markdown 原文，右邊是 Obsidian 閱讀模式裡的折線圖與任務進度。](docs/screenshots/weekly-practice.zh-TW.png)
 
@@ -157,7 +157,7 @@
 
 **0.1.0 · 手動安裝 · 需要 Obsidian 1.15.0 以上版本**
 
-1. [自行建置](#自行建置)或取得外掛安裝包，解壓縮 `note-charts-0.1.0.zip`。
+1. 下載並解壓縮 [note-charts-0.1.0.zip](https://github.com/CelloCello/note-charts/releases/download/0.1.0/note-charts-0.1.0.zip)。也可以從 [GitHub Release](https://github.com/CelloCello/note-charts/releases/tag/0.1.0) 查看版本說明，或[自行建置](#自行建置)。
 2. 關閉 Vault，把解壓縮後的 `note-charts` 資料夾放進 `.obsidian/plugins/`。若裝置使用其他設定目錄，請改用該目錄。
 3. 重新開啟 Vault，在「設定 → 社群外掛」允許使用社群外掛，再啟用 Note Charts。
 

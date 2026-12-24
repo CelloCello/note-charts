@@ -1,4 +1,4 @@
-# Note Charts
+# <img src="docs/listing/icon.png" width="40" height="40" align="middle" alt=""> Note Charts
 
 **寫一次表格，隨時看趨勢。** 在 Obsidian 裡，把 Markdown 表格放進 `[!line-chart]` Callout 就會看到折線圖。把任務清單放進 `[!progress]`，勾選任務就會更新進度。
 

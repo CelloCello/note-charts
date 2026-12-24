@@ -1,4 +1,4 @@
-# Note Charts
+# <img src="docs/listing/icon.png" width="40" height="40" align="middle" alt=""> Note Charts
 
 **Write the table once. See the trend as you read.** In Obsidian, put a Markdown table in a `[!line-chart]` callout to plot it. Put a checklist in `[!progress]` and watch the bar update as you check off tasks.
 

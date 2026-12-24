@@ -153,6 +153,16 @@ The command links `skills/note-charts` to `~/.agents/skills/note-charts` for you
 
 </details>
 
+## Privacy & Security
+
+Note Charts renders your notes locally. It requires no account or API key, makes no network requests and collects no telemetry.
+
+- **Clipboard.** Only a copy button or command writes to your clipboard. It replaces the current contents with built-in text you choose. Note Charts never reads or monitors your clipboard.
+- **AI integration.** You can copy a writing prompt, vault rules or a Markdown example. The plugin never sends your notes to an AI service. Review what you paste into an external assistant.
+- **Skill installation.** **Copy install command** copies a shell command. The plugin never runs it. Review the command and source directory before running it yourself.
+
+To report a vulnerability privately, see the [security policy](SECURITY.md).
+
 ## Install
 
 **0.1.0 · Manual installation · Obsidian 1.15.0 or later**

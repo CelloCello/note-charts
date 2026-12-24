@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest a way to make notes easier to read or write.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is hard to understand or do today?
+      description: Describe a specific note or workflow. Use fictional data only.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How should it work?
+      description: Describe the result you want, including what a reader on a phone should see.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Example Markdown
+      description: If relevant, show how the note could stay readable with Note Charts disabled.
+      render: markdown

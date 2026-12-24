@@ -1,16 +1,20 @@
 # Note Charts
 
-**寫筆記時填表格，讀筆記時看趨勢。** Note Charts 能在 Obsidian 裡把 Markdown 表格和清單呈現為圖表、進度條與步驟說明。改一個數字或勾掉一項任務，畫面就跟著更新。你只需要維護一份筆記。
+**寫一次表格，隨時看趨勢。** 在 Obsidian 裡，把 Markdown 表格放進 `[!line-chart]` Callout 就會看到折線圖。把任務清單放進 `[!progress]`，勾選任務就會更新進度。
+
+資料都在原本的筆記裡。停用外掛後，表格和清單依然可讀。外掛可離線使用，無需 AI 帳號。
 
 [English](README.md) · [安裝](#安裝) · [動手試試](#動手試試) · [15 個範例](examples/gallery.md) · [用 AI 寫筆記](#用-ai-寫筆記)
 
-![同一篇 Obsidian 筆記，左邊是 Markdown 原文，右邊是閱讀模式。第六週的口說練習時間超過聽力，下次練習的三個任務已完成兩項。](docs/screenshots/weekly-practice.zh-TW.png)
+![同一篇筆記，左邊是 Markdown 原文，右邊是 Obsidian 閱讀模式裡的折線圖與任務進度。](docs/screenshots/weekly-practice.zh-TW.png)
 
-[開啟這篇範例筆記](examples/weekly-practice.zh-TW.md) · [深色介面](docs/screenshots/dark.png) · [手機模擬畫面（英文）](docs/screenshots/en/mobile.png)
+[開啟範例筆記](examples/weekly-practice.zh-TW.md) · [深色介面](docs/screenshots/dark.png) · [手機預覽](#手機預覽)
 
 ## 動手試試
 
-**從哪一週開始，口說練習時間超過了聽力？** [安裝 Note Charts](#安裝) 後，把這段範例貼到筆記，切換到閱讀模式，或在 Live Preview 將游標移出區塊。
+[安裝外掛](#安裝)後，把下面的 Markdown 貼到新筆記。切換到閱讀模式，或在 Live Preview 將游標移出 Callout。
+
+**從哪一週開始，口說練習時間超過了聽力？**
 
 ```markdown
 > [!line-chart] 每週練習時間（分鐘）
@@ -31,9 +35,9 @@
 > - [ ] 回聽並標記停頓
 ```
 
-兩條線在第五週和第六週之間交叉。試著把 `55` 改成 `35`，交叉點就會消失。勾選最後一項任務，進度會從 **66.7% 變成 100%**。
+**第六週。** 試著把 `55` 改成 `35`，兩條線就不再交叉。勾選最後一項任務，進度會從 **66.7% 變成 100%**。
 
-想核對數字時，點「查看資料表」。想逐週比較，就切換成「橫條圖」。切換視圖不會改寫筆記，勾選任務則會由 Obsidian 更新原本的核取方塊。即使停用外掛，表格和清單依然可讀。
+點「查看資料表」核對數字，或切換成「橫條圖」逐週比較。切換視圖不會改寫筆記。勾選任務時，Obsidian 會更新原本的核取方塊。
 
 ## 挑一種適合的呈現方式
 
@@ -50,11 +54,23 @@
 | 目前完成多少 | `[!progress]` | 任務清單或目標表格 |
 | 該選哪個方案 | `[!compare]` | 第一欄寫比較面向，接著放 2–3 個選項 |
 
-![Live Preview 中的卡片、步驟與進度](docs/screenshots/live.png)
+![英文介面中的環形圖與堆疊直條圖，左側呈現單週占比，右側比較四週的讀書時間。](docs/listing/desktop/02-charts.png)
 
-到「設定 → Note Charts → AI 整合 → 查看範例」就能瀏覽 [15 個範例](examples/gallery.md)。選「看原始碼」確認寫法，再按「複製 Markdown」貼進筆記。範例使用虛構資料。
+[Live Preview](docs/screenshots/live.png) · [目標進度與方案比較](docs/listing/desktop/04-goals.png)
 
-### 圖表語法
+想直接套用範例？到「設定 → Note Charts → AI 整合 → 查看範例」，從 [15 個範例](examples/gallery.md) 選一個，再按「複製 Markdown」。可先[查看預覽](docs/listing/desktop/05-examples.png)或[看原始碼](docs/screenshots/en/source.png)。範例資料皆為虛構。
+
+## 手機預覽
+
+同一份筆記在窄螢幕會自動調整排版。例如[桌面並排的步驟](docs/listing/desktop/03-plan.png)在手機上會改為直排。以下是 Obsidian 手機模擬器的英文畫面。
+
+<p>
+  <a href="docs/listing/mobile/01-study-time.png"><img src="docs/listing/mobile/01-study-time.png" width="32%" alt="環形圖與任務進度"></a>
+  <a href="docs/listing/mobile/02-steps.png"><img src="docs/listing/mobile/02-steps.png" width="32%" alt="直排步驟與核取方塊"></a>
+  <a href="docs/listing/mobile/03-settings.png"><img src="docs/listing/mobile/03-settings.png" width="32%" alt="動畫偏好與 AI 整合設定"></a>
+</p>
+
+## 語法與限制
 
 <details>
 <summary><strong>橫條圖還是環形圖？</strong> 試著用同一份讀書紀錄回答兩個問題。</summary>
@@ -141,7 +157,7 @@
 
 **0.1.0 · 手動安裝 · 需要 Obsidian 1.15.0 以上版本**
 
-1. 解壓縮 `note-charts-0.1.0.zip`。若手上是原始碼，先[自行建置](#自行建置)取得 ZIP。
+1. [自行建置](#自行建置)或取得外掛安裝包，解壓縮 `note-charts-0.1.0.zip`。
 2. 關閉 Vault，把解壓縮後的 `note-charts` 資料夾放進 `.obsidian/plugins/`。若裝置使用其他設定目錄，請改用該目錄。
 3. 重新開啟 Vault，在「設定 → 社群外掛」允許使用社群外掛，再啟用 Note Charts。
 
@@ -169,3 +185,5 @@ npm run package
 指令會執行程式碼與格式檢查、測試、型別檢查及建置，並將 ZIP 和安裝檔輸出至 `dist/`。建置過程不會修改 Vault。
 
 [變更紀錄](CHANGELOG.md) · [開發與測試](docs/DEVELOPMENT.md) · [發布清單](docs/RELEASE.md) · [MIT 授權](LICENSE) © 2026 Sero
+
+[參與開發](CONTRIBUTING.md) · [安全問題通報](SECURITY.md)

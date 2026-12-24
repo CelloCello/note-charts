@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" role="img" aria-labelledby="title">
+  <title id="title">Note Charts</title>
+  <defs>
+    <linearGradient id="tile" x1="0" x2="0.85" y1="0" y2="1">
+      <stop stop-color="#216956"/>
+      <stop offset="1" stop-color="#103c35"/>
+    </linearGradient>
+    <linearGradient id="paper" x1=".35" y1=".2" x2=".5" y2="1">
+      <stop stop-color="#fffefa"/>
+      <stop offset="1" stop-color="#fff7e1"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#tile)"/>
+  <path fill="#101729" opacity=".26" d="M25 35a12 12 0 0 1 12-12h36l30 30v44a16 16 0 0 1-16 16H36a11 11 0 0 1-11-11Z"/>
+  <path fill="url(#paper)" d="M26 32a12 12 0 0 1 12-12h33l31 31v45a12 12 0 0 1-12 12H38a12 12 0 0 1-12-12Z"/>
+  <path fill="#94b9a3" d="M71 20v20a11 11 0 0 0 11 11h20Z"/>
+  <path stroke="#155249" stroke-width="7" stroke-linecap="round" d="M43 40h12"/>
+  <rect x="39" y="77" width="12" height="17" rx="4" fill="#155249"/>
+  <rect x="58" y="67" width="12" height="27" rx="4" fill="#155249"/>
+  <rect x="77" y="57" width="12" height="37" rx="4" fill="#ce8a38"/>
+</svg>

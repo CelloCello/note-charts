@@ -8,6 +8,13 @@
 - 重新檢查 [開發者政策](https://docs.obsidian.md/community-directory/developer-policies)、[上架要求](https://docs.obsidian.md/community-directory/submission-requirements-for-plugins) 和 [官方送審流程](https://docs.obsidian.md/plugins/releasing/submit-plugin)。確認名稱與 ID 可用，尚未預留 `note-charts`。若調整 ID，需同步修改腳本、文件與安裝路徑，並提供遷移說明。
 - 完成[整合測試](DEVELOPMENT.md)與[行動版檢查](https://docs.obsidian.md/plugins/mobile)。依實測決定最低版本和 `isDesktopOnly`。檢查文件、截圖和 Git 歷史沒有私人資訊，提供公開的支援與問題回報方式。
 
+## 首版素材
+
+- [英文上架文案、圖示與 8 張截圖](listing/README.md)供目錄使用。圖示以 SVG 為來源，另備 PNG。登入後確認圖示欄位支援的格式，依目錄介面選擇分類。上傳前再次檢查尺寸、測試資料和行動版說明。
+- [0.1.0 發布說明草稿](releases/0.1.0.md)供 GitHub Release 使用。建立公開儲存庫後，啟用 Issues、確認兩個表單，並依 [SECURITY.md](../SECURITY.md) 啟用 GitHub 私密漏洞通報。
+- 確認最終儲存庫網址後，在中英文 README 加入實際的 Release 下載連結。發布時同步更新 CHANGELOG 的日期與未發布標記，並驗證下載和安裝。正式上架後再補上目錄安裝入口。
+- 若已有目錄管理頁，可在發布前以 **Review branch** 預先檢查指定分支或提交。詳見[官方審查說明](https://docs.obsidian.md/community-directory/manage-entry)。
+
 ## 準備版本
 
 1. 在乾淨工作樹執行 `npm ci`。必要時先修改 `manifest.json` 的最低版本。首版維持 `0.1.0`，跳過升版。後續發布時執行 `npm version patch --no-git-tag-version`，也可將 patch 換成 minor 或 major。版本腳本同步更新 `manifest.json` 與 `versions.json`，不自動建立 commit 或 tag。

@@ -1,0 +1,50 @@
+name: Bug report
+description: Report a rendering, editing, installation or settings problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use fictional data and remove private details from screenshots.
+        For security concerns, follow SECURITY.md instead of posting details here.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include Note Charts and Obsidian versions, OS, theme and device or emulator.
+      placeholder: Note Charts 0.1.0, Obsidian 1.15.0, macOS, default light theme
+    validations:
+      required: true
+  - type: dropdown
+    id: view
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options:
+        - Reading view
+        - Live Preview
+        - Source mode
+        - Settings or example gallery
+        - Installation or other
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Minimal Markdown
+      description: Paste the smallest failing callout, including blank lines, if applicable.
+      render: markdown
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include cursor position or screen width if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual results
+      description: What did you expect, and what appeared instead?
+    validations:
+      required: true

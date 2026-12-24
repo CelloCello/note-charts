@@ -1,16 +1,20 @@
 # Note Charts
 
-**Write the table once. See the trend as you read.** Note Charts turns Markdown tables and lists into charts, progress bars and step-by-step guides in Obsidian. Edit the note and the visuals update with it.
+**Write the table once. See the trend as you read.** In Obsidian, put a Markdown table in a `[!line-chart]` callout to plot it. Put a checklist in `[!progress]` and watch the bar update as you check off tasks.
+
+Your data stays in the note. Disable the plugin and the same table and checklist are still readable. Everything works offline, with no AI account required.
 
 [繁體中文](README.zh-TW.md) · [Install](#install) · [Try it](#try-it) · [15 examples](examples/gallery.en.md) · [Writing with AI](#writing-with-ai)
 
-![One Obsidian note in Source mode and Reading view. Speaking overtakes listening in week six, and two of three practice tasks are complete.](docs/screenshots/en/weekly-practice.png)
+![The same Obsidian note in Source mode and Reading view, with a table rendered as a line chart and a checklist as a progress bar.](docs/screenshots/en/weekly-practice.png)
 
-[Open the sample note](examples/weekly-practice.md) · [Dark mode](docs/screenshots/en/dark.png) · [Mobile preview](docs/screenshots/en/mobile.png)
+[Open the sample note](examples/weekly-practice.md) · [Dark mode](docs/screenshots/en/dark.png) · [Mobile preview](#mobile-preview)
 
 ## Try it
 
-**When did speaking practice overtake listening?** Paste this sample into a note after [installing Note Charts](#install). Switch to **Reading view**, or move the cursor outside the callout in **Live Preview**.
+After [installing Note Charts](#install), paste this Markdown into a new note. Switch to **Reading view**, or move the cursor outside the callout in **Live Preview**.
+
+**When did speaking practice overtake listening?**
 
 ```markdown
 > [!line-chart] Minutes per week
@@ -31,9 +35,9 @@
 > - [ ] Listen for pauses
 ```
 
-The lines cross between weeks five and six. Change `55` to `35` and the crossing disappears. Check the last task to take the progress bar from **66.7% to 100%**.
+**Week six.** Change `55` to `35` and the lines no longer cross. Check the last task to take the progress bar from **66.7% to 100%**.
 
-Choose **Show data** to inspect the table, or **Bar chart** to compare individual weeks. Switching views leaves the Markdown alone. Checking a task uses Obsidian’s normal task editing. Disable the plugin and the table and checklist remain readable.
+Choose **Show data** to inspect the table or **Bar chart** to compare weeks. Switching views leaves the Markdown alone. Checking a task updates the original checkbox in Obsidian.
 
 ## Choose a visual
 
@@ -50,15 +54,23 @@ Use one table or list per callout. Keep the rest of your note in ordinary Markdo
 | Work in progress | `[!progress]` | Checkboxes or a table of goals |
 | A decision | `[!compare]` | One column for criteria and two or three for alternatives |
 
-![A study plan in Live Preview with three summary cards, a 15-minute review routine and weekly tasks.](docs/screenshots/en/live.png)
+![A donut chart and stacked columns show how study time was spent.](docs/listing/desktop/02-charts.png)
 
-Open **Settings → Note Charts → AI integration → View examples** to preview [all 15 layouts](examples/gallery.en.md). Select **View source** to see the Markdown, then **Copy Markdown** to use it in your note. All sample data is fictional.
+[Live Preview](docs/screenshots/en/live.png) · [Goals and comparisons](docs/listing/desktop/04-goals.png)
 
-| Preview | Markdown |
-| --- | --- |
-| ![Line chart preview in the example browser](docs/screenshots/en/gallery.png) | ![Markdown source for the same example](docs/screenshots/en/source.png) |
+Prefer a starting point? Open **Settings → Note Charts → AI integration → View examples**. Pick one of the [15 examples](examples/gallery.en.md), then select **Copy Markdown**. You can [preview the result](docs/listing/desktop/05-examples.png) or [view the source](docs/screenshots/en/source.png) first. All examples use fictional data.
 
-### Chart syntax
+## Mobile preview
+
+The same note adapts to narrow screens. For example, [steps that sit side by side on desktop](docs/listing/desktop/03-plan.png) stack vertically on a phone. These screenshots use Obsidian’s mobile emulator.
+
+<p>
+  <a href="docs/listing/mobile/01-study-time.png"><img src="docs/listing/mobile/01-study-time.png" width="32%" alt="Donut chart and progress"></a>
+  <a href="docs/listing/mobile/02-steps.png"><img src="docs/listing/mobile/02-steps.png" width="32%" alt="Stacked steps and tasks"></a>
+  <a href="docs/listing/mobile/03-settings.png"><img src="docs/listing/mobile/03-settings.png" width="32%" alt="Animation and AI settings"></a>
+</p>
+
+## Syntax and limits
 
 <details>
 <summary><strong>Bar or donut?</strong> Try two ways to read the same study log.</summary>
@@ -87,7 +99,7 @@ What fraction went to reading? Change the callout type and the donut computes ea
 > | Review | 30 |
 ```
 
-![Study time by activity in a donut chart, followed by three monthly goals.](docs/screenshots/en/donut.png)
+[See the donut chart and monthly goals](docs/screenshots/en/donut.png)
 
 </details>
 
@@ -145,7 +157,7 @@ The command links `skills/note-charts` to `~/.agents/skills/note-charts` for you
 
 **0.1.0 · Manual installation · Obsidian 1.15.0 or later**
 
-1. Extract `note-charts-0.1.0.zip`. If you have the source code, [build the ZIP](#build-from-source) first.
+1. [Build the plugin](#build-from-source) or use a copy of the plugin ZIP. Extract `note-charts-0.1.0.zip`.
 2. Close the vault and copy the extracted `note-charts` folder into `.obsidian/plugins/`. Use your device’s active configuration folder if different.
 3. Reopen the vault. In **Settings → Community plugins**, allow community plugins if needed and enable **Note Charts**.
 
@@ -173,3 +185,5 @@ npm run package
 This runs lint, formatting checks, tests, type checking and the build. Find the ZIP and individual plugin files in `dist/`. Building leaves your vault untouched.
 
 [Changelog](CHANGELOG.md) · [Development notes (中文)](docs/DEVELOPMENT.md) · [Release checklist (中文)](docs/RELEASE.md) · [MIT License](LICENSE) © 2026 Sero
+
+[Contribute](CONTRIBUTING.md) · [Report a security issue](SECURITY.md)

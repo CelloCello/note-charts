@@ -2,6 +2,7 @@ import * as esbuild from "esbuild";
 import { readFileSync } from "node:fs";
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 const { id, name, description, version, minAppVersion } = json("manifest.json");
+const lock = json("package-lock.json");
 if (
   id !== "note-charts" ||
   !name ||
@@ -9,9 +10,14 @@ if (
   description.length > 250 ||
   !/^\d+\.\d+\.\d+$/.test(version) ||
   version !== json("package.json").version ||
+  version !== lock.version ||
+  version !== lock.packages[""].version ||
+  !minAppVersion ||
   json("versions.json")[version] !== minAppVersion
 )
-  throw Error("Check manifest, package and versions.json");
+  throw Error(
+    "Check manifest.json, package.json, package-lock.json and versions.json",
+  );
 if (
   process.env.GITHUB_REF_TYPE === "tag" &&
   process.env.GITHUB_REF_NAME !== version

@@ -1,0 +1,79 @@
+name: Release draft
+on:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event.created && !github.event.deleted
+    uses: ./.github/workflows/ci.yml
+
+  draft:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Check for an existing draft or published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
+          if grep -Fxq -- "$GITHUB_REF_NAME" <<< "$tags"; then
+            echo "::error::Release or draft for $GITHUB_REF_NAME already exists."
+            exit 1
+          fi
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: note-charts
+          path: dist
+          digest-mismatch: error
+
+      - name: Verify the release files
+        shell: bash
+        run: |
+          cd dist
+          jq -e --arg tag "$GITHUB_REF_NAME" '.id == "note-charts" and .version == $tag' manifest.json
+          zip="note-charts-$GITHUB_REF_NAME.zip"
+          expected=$(printf '%s\n' note-charts/{main.js,manifest.json,styles.css})
+          actual=$(unzip -Z1 "$zip" | LC_ALL=C sort)
+          if [[ "$actual" != "$expected" ]]; then
+            echo "::error::Unexpected ZIP contents."
+            exit 1
+          fi
+          for file in main.js manifest.json styles.css; do
+            test -s "$file"
+            unzip -p "$zip" "note-charts/$file" | cmp - "$file"
+          done
+
+      - name: Attest build provenance
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            dist/main.js
+            dist/manifest.json
+            dist/styles.css
+            dist/note-charts-${{ github.ref_name }}.zip
+          create-storage-record: false
+
+      - name: Create draft for manual publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --draft --title "Note Charts $GITHUB_REF_NAME" \
+            --generate-notes \
+            dist/main.js dist/manifest.json dist/styles.css "dist/note-charts-$GITHUB_REF_NAME.zip"

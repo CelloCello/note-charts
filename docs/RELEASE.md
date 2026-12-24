@@ -1,6 +1,6 @@
 # 發布與上架清單
 
-GitHub Actions 僅執行檢查並保存建置產物，沒有發布權限。使用者可在上架前手動安裝 ZIP。
+[CI](../.github/workflows/ci.yml) 在分支推送、Pull Request 和手動執行時檢查並打包，只有讀取權限。新推送的數字版本標籤會觸發 [Release draft](../.github/workflows/release.yml)，重用同一套 CI，再由獨立工作建立來源證明與草稿。正式發布由維護者手動完成。
 
 ## 公開前
 
@@ -15,12 +15,21 @@ GitHub Actions 僅執行檢查並保存建置產物，沒有發布權限。使�
 - 確認最終儲存庫網址後，在中英文 README 加入實際的 Release 下載連結。發布時同步更新 CHANGELOG 的日期與未發布標記，並驗證下載和安裝。正式上架後再補上目錄安裝入口。
 - 若已有目錄管理頁，可在發布前以 **Review branch** 預先檢查指定分支或提交。詳見[官方審查說明](https://docs.obsidian.md/community-directory/manage-entry)。
 
-## 準備版本
+## 更新版本
 
-1. 在乾淨工作樹執行 `npm ci`。必要時先修改 `manifest.json` 的最低版本。首版維持 `0.1.0`，跳過升版。後續發布時執行 `npm version patch --no-git-tag-version`，也可將 patch 換成 minor 或 major。版本腳本同步更新 `manifest.json` 與 `versions.json`，不自動建立 commit 或 tag。
-2. 更新 CHANGELOG、README 的版本和驗證紀錄，檢查 `package.json`、`package-lock.json`、`manifest.json`、`versions.json`。執行 `npm run package`，手動安裝驗證產物。提交審核過的變更。
-3. 獲得公開授權後，將原始碼放到公開 GitHub 儲存庫。預設分支根目錄要有 README.md、LICENSE、manifest.json 和版本對照。確認 CI 成功。
-4. 在正確 commit 建立 GitHub Release。標籤必須和 manifest 版本完全一致，例如 `0.1.0`，不可加 `v`。將該版 dist 下的 `main.js`、`manifest.json`、`styles.css` 分別附上。ZIP 可另外提供給手動安裝者。
-5. 首次送審時登入 [Obsidian Community](https://community.obsidian.md)，連結 GitHub，依官方流程加入外掛並處理檢查結果。後續更新以符合版本規則的 GitHub Release 提供。發布後另用乾淨測試庫驗證安裝與升級。
+1. 在乾淨工作樹執行 `npm ci`。若要調整最低相容版本，先更新 `manifest.json` 的 `minAppVersion`。執行 `npm version patch --no-git-tag-version`（也可用 minor 或 major），確認 manifest、版本對照、package 和 lockfile 已同步。
+2. 更新 CHANGELOG、兩份 README 和測試紀錄。執行 `npm run package`，在隔離 Vault 驗證後提交，推送分支並確認 CI 成功。
+3. 確定準備建立草稿時，在已核對的提交使用與 manifest 完全相同的全新 `x.y.z` 標籤，不加 `v`。一次只推送一個版本標籤。不要移動或重推已發布的標籤。
+4. 在 Actions 確認 Release draft 成功。流程會檢查版本、同名草稿與正式版、ZIP 檔案清單及各檔內容，並為 `main.js`、`manifest.json`、`styles.css` 和安裝 ZIP 產生 GitHub Artifact Attestations。來源證明會送到 GitHub，草稿仍需手動發布。
+5. 登入 GitHub，在 Releases 檢閱草稿，補充自動產生的版本說明。下載四個附件，在下載目錄逐一驗證來源，再將 ZIP 安裝到獨立 Vault，測試 Reading view、Live Preview 與停用還原。
 
-若已發布版本有問題，保留舊版安裝檔供手動回退，修正後發布更高版本。勿重寫已公開的版本標籤。
+```sh
+version=$(jq -r .version manifest.json)
+for file in main.js manifest.json styles.css "note-charts-$version.zip"; do
+  gh attestation verify "$file" --repo CelloCello/note-charts || exit 1
+done
+```
+
+6. 確認無誤後，由維護者在 GitHub 手動選 **Publish release**。在 [Obsidian Community](https://community.obsidian.md/) 確認更新與審核狀態，並驗證公開下載。
+
+若執行失敗，先查看 Actions 日誌。同名 Release 或草稿存在時流程會停止。若附件僅部分上傳，請檢查原草稿，僅補上同一次建置且已驗證的缺少檔案。已發布版本若有問題，請保留原標籤並以較高版本修正。

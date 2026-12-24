@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/CelloCello/note-charts/releases/download/0.1.0/note-charts-0.1.0.zip">下載 0.1.0</a> · <a href="#安裝">安裝</a> · <a href="#動手試試">動手試試</a> · <a href="examples/gallery.md">15 個範例</a> · <a href="#用-ai-寫筆記">用 AI 寫筆記</a>
+  <a href="https://community.obsidian.md/plugins/note-charts"><strong>加入 Obsidian</strong></a> · <a href="#動手試試">動手試試</a> · <a href="examples/gallery.md">15 個範例</a> · <a href="#用-ai-寫筆記">用 AI 寫筆記</a>
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/CelloCello/note-charts?label=license&amp;labelColor=333333&amp;color=555555" alt="MIT 授權"></a>
   <a href="https://github.com/CelloCello/note-charts/releases/latest"><img src="https://img.shields.io/github/v/release/CelloCello/note-charts?label=release&amp;labelColor=333333&amp;color=155249" alt="最新正式版本"></a>
-  <a href="https://github.com/CelloCello/note-charts/releases"><img src="https://img.shields.io/github/downloads/CelloCello/note-charts/total?label=GitHub%20downloads&amp;labelColor=333333&amp;color=555555" alt="GitHub Release 附件總下載次數"></a>
+  <a href="https://community.obsidian.md/plugins/note-charts"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json&amp;query=%24%5B%22note-charts%22%5D.downloads&amp;label=Obsidian%20downloads&amp;labelColor=333333&amp;color=555555" alt="Obsidian 官方下載次數"></a>
   <a href="https://github.com/CelloCello/note-charts/stargazers"><img src="https://img.shields.io/github/stars/CelloCello/note-charts?label=stars&amp;labelColor=333333&amp;color=555555&amp;style=flat" alt="GitHub 星號數"></a>
   <a href="https://github.com/CelloCello/note-charts/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/CelloCello/note-charts/ci.yml?branch=main&amp;label=CI&amp;labelColor=333333" alt="main 分支 CI 狀態"></a>
   <a href="#安裝"><img src="https://img.shields.io/badge/Obsidian-%E2%89%A5%201.15.0-555555?style=flat&amp;labelColor=333333" alt="需要 Obsidian 1.15.0 以上版本"></a>
@@ -187,19 +187,32 @@ Note Charts 在本機呈現筆記，不需要帳號或 API 金鑰，不發送網
 
 ## 安裝
 
-**0.1.0 · 手動安裝 · 需要 Obsidian 1.15.0 以上版本**
+**[加入 Obsidian](https://community.obsidian.md/plugins/note-charts)** · 需要 Obsidian 1.15.0 以上版本。
 
-1. 下載並解壓縮 [note-charts-0.1.0.zip](https://github.com/CelloCello/note-charts/releases/download/0.1.0/note-charts-0.1.0.zip)。也可以從 [GitHub Release](https://github.com/CelloCello/note-charts/releases/tag/0.1.0) 查看版本說明，或[自行建置](#自行建置)。
-2. 關閉 Vault，把解壓縮後的 `note-charts` 資料夾放進 `.obsidian/plugins/`。若裝置使用其他設定目錄，請改用該目錄。
-3. 重新開啟 Vault，在「設定 → 社群外掛」允許使用社群外掛，再啟用 Note Charts。
+也可以直接在 Obsidian 內安裝。
+
+1. 開啟「設定 → 社群外掛」，若出現提示，請先允許使用社群外掛。
+2. 選擇「瀏覽」，搜尋 Sero 開發的 **Note Charts**。
+3. 點選「安裝」，完成後點選「啟用」。
 
 桌面和手機若使用不同的設定目錄，需要分別安裝。截圖來自 macOS 的 Obsidian 1.15.0 與手機模擬模式。iOS 和 Android 實體裝置仍待驗證。
 
 <details>
-<summary><strong>更新、偏好設定與疑難排解</strong></summary>
+<summary><strong>手動安裝</strong></summary>
+
+1. 從 [GitHub 最新版本](https://github.com/CelloCello/note-charts/releases/latest) 下載並解壓縮 `note-charts-<版本號>.zip`，或[自行建置](#自行建置)。
+2. 關閉 Vault，把解壓縮後的 `note-charts` 資料夾放進 `.obsidian/plugins/`。若裝置使用其他設定目錄，請改用該目錄。
+3. 重新開啟 Vault，在「設定 → 社群外掛」允許使用社群外掛，再啟用 Note Charts。
 
 - 找不到外掛時，確認 `main.js`、`manifest.json`、`styles.css` 直接放在 `plugins/note-charts/`，避免多包一層資料夾。若有安裝舊的 `note-charts-poc`，請先停用。
 - 更新時先停用外掛，備份並替換這三個檔案，再重新啟用。保留 `data.json` 即可保留偏好設定。移除時先停用，再刪除外掛自己的資料夾。
+
+</details>
+
+<details>
+<summary><strong>更新、偏好設定與疑難排解</strong></summary>
+
+- 透過社群外掛安裝的使用者，可在「設定 → 社群外掛」檢查更新或移除 Note Charts。
 - 在「設定 → Note Charts → 啟用動畫」可以關閉動態效果。系統的「減少動態效果」設定優先。
 - 只看到表格時，請檢查每行開頭的 `>`、空白行、欄數與單位。Source mode 會顯示原文。使用 Live Preview 時，請將游標移出 Callout。
 

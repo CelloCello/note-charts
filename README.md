@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/CelloCello/note-charts/releases/download/0.1.0/note-charts-0.1.0.zip">Download 0.1.0</a> · <a href="#install">Install</a> · <a href="#try-it">Try it</a> · <a href="examples/gallery.en.md">15 examples</a> · <a href="#writing-with-ai">Writing with AI</a>
+  <a href="https://community.obsidian.md/plugins/note-charts"><strong>Add to Obsidian</strong></a> · <a href="#try-it">Try it</a> · <a href="examples/gallery.en.md">15 examples</a> · <a href="#writing-with-ai">Writing with AI</a>
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/CelloCello/note-charts?label=license&amp;labelColor=333333&amp;color=555555" alt="MIT license"></a>
   <a href="https://github.com/CelloCello/note-charts/releases/latest"><img src="https://img.shields.io/github/v/release/CelloCello/note-charts?label=release&amp;labelColor=333333&amp;color=155249" alt="Latest stable release"></a>
-  <a href="https://github.com/CelloCello/note-charts/releases"><img src="https://img.shields.io/github/downloads/CelloCello/note-charts/total?label=GitHub%20downloads&amp;labelColor=333333&amp;color=555555" alt="Total GitHub release asset downloads"></a>
+  <a href="https://community.obsidian.md/plugins/note-charts"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json&amp;query=%24%5B%22note-charts%22%5D.downloads&amp;label=Obsidian%20downloads&amp;labelColor=333333&amp;color=555555" alt="Downloads reported by Obsidian"></a>
   <a href="https://github.com/CelloCello/note-charts/stargazers"><img src="https://img.shields.io/github/stars/CelloCello/note-charts?label=stars&amp;labelColor=333333&amp;color=555555&amp;style=flat" alt="GitHub stars"></a>
   <a href="https://github.com/CelloCello/note-charts/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/CelloCello/note-charts/ci.yml?branch=main&amp;label=CI&amp;labelColor=333333" alt="CI status on main"></a>
   <a href="#install"><img src="https://img.shields.io/badge/Obsidian-%E2%89%A5%201.15.0-555555?style=flat&amp;labelColor=333333" alt="Requires Obsidian 1.15.0 or later"></a>
@@ -187,19 +187,32 @@ To report a vulnerability privately, see the [security policy](SECURITY.md).
 
 ## Install
 
-**0.1.0 · Manual installation · Obsidian 1.15.0 or later**
+**[Add to Obsidian](https://community.obsidian.md/plugins/note-charts)** · Requires Obsidian 1.15.0 or later.
 
-1. Download and extract [note-charts-0.1.0.zip](https://github.com/CelloCello/note-charts/releases/download/0.1.0/note-charts-0.1.0.zip). See the [release notes](https://github.com/CelloCello/note-charts/releases/tag/0.1.0) for details, or [build from source](#build-from-source).
-2. Close the vault and copy the extracted `note-charts` folder into `.obsidian/plugins/`. Use your device’s active configuration folder if different.
-3. Reopen the vault. In **Settings → Community plugins**, allow community plugins if needed and enable **Note Charts**.
+You can also install Note Charts directly in Obsidian.
+
+1. Open **Settings → Community plugins** and allow community plugins if prompted.
+2. Select **Browse** and search for **Note Charts** by Sero.
+3. Select **Install**, then **Enable**.
 
 If your devices use separate configuration folders, install the plugin in each one. Screenshots show Obsidian 1.15.0 on macOS and its mobile emulator. Physical iOS and Android devices still need testing.
 
 <details>
-<summary><strong>Updates, preferences and troubleshooting</strong></summary>
+<summary><strong>Manual installation</strong></summary>
+
+1. Download and extract `note-charts-<version>.zip` from the [latest GitHub release](https://github.com/CelloCello/note-charts/releases/latest), or [build from source](#build-from-source).
+2. Close the vault and copy the extracted `note-charts` folder into `.obsidian/plugins/`. Use your device’s active configuration folder if different.
+3. Reopen the vault. In **Settings → Community plugins**, allow community plugins if needed and enable **Note Charts**.
 
 - If the plugin is missing, check that `main.js`, `manifest.json` and `styles.css` sit directly inside `plugins/note-charts/`. Disable the old `note-charts-poc` prototype if installed.
 - To update, disable the plugin, back up and replace those three files, then enable it again. Keep `data.json` for your preferences. To uninstall, disable the plugin and remove only its folder.
+
+</details>
+
+<details>
+<summary><strong>Updates, preferences and troubleshooting</strong></summary>
+
+- For community installs, use **Settings → Community plugins** to check for updates or uninstall Note Charts.
 - To turn off animations, go to **Settings → Note Charts → Enable animations**. The system’s reduced motion preference takes priority.
 - If you only see a table, check the quote markers, blank line, column counts and units. Source mode always shows Markdown. In Live Preview, move the cursor outside the callout.
 

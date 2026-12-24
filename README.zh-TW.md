@@ -1,10 +1,32 @@
-# <img src="docs/listing/icon.png" width="40" height="40" align="middle" alt=""> Note Charts
+# Note Charts
+
+<p align="center">
+  <img src="docs/listing/icon.png" width="100" height="100" alt="Note Charts">
+</p>
+
+<p align="center">
+  <a href="https://github.com/CelloCello/note-charts/releases/download/0.1.0/note-charts-0.1.0.zip">下載 0.1.0</a> · <a href="#安裝">安裝</a> · <a href="#動手試試">動手試試</a> · <a href="examples/gallery.md">15 個範例</a> · <a href="#用-ai-寫筆記">用 AI 寫筆記</a>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> · 繁體中文
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/CelloCello/note-charts?label=license&amp;labelColor=333333&amp;color=555555" alt="MIT 授權"></a>
+  <a href="https://github.com/CelloCello/note-charts/releases/latest"><img src="https://img.shields.io/github/v/release/CelloCello/note-charts?label=release&amp;labelColor=333333&amp;color=155249" alt="最新正式版本"></a>
+  <a href="https://github.com/CelloCello/note-charts/releases"><img src="https://img.shields.io/github/downloads/CelloCello/note-charts/total?label=GitHub%20downloads&amp;labelColor=333333&amp;color=555555" alt="GitHub Release 附件總下載次數"></a>
+  <a href="https://github.com/CelloCello/note-charts/stargazers"><img src="https://img.shields.io/github/stars/CelloCello/note-charts?label=stars&amp;labelColor=333333&amp;color=555555&amp;style=flat" alt="GitHub 星號數"></a>
+  <a href="https://github.com/CelloCello/note-charts/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/CelloCello/note-charts/ci.yml?branch=main&amp;label=CI&amp;labelColor=333333" alt="main 分支 CI 狀態"></a>
+  <a href="#安裝"><img src="https://img.shields.io/badge/Obsidian-%E2%89%A5%201.15.0-555555?style=flat&amp;labelColor=333333" alt="需要 Obsidian 1.15.0 以上版本"></a>
+  <a href="#手機預覽"><img src="https://img.shields.io/badge/platform-desktop%20%7C%20mobile-555555?style=flat&amp;labelColor=333333" alt="支援桌面及手機"></a>
+</p>
+
+---
 
 **寫一次表格，隨時看趨勢。** 在 Obsidian 裡，把 Markdown 表格放進 `[!line-chart]` Callout 就會看到折線圖。把任務清單放進 `[!progress]`，勾選任務就會更新進度。
 
 資料都在原本的筆記裡。停用外掛後，表格和清單依然可讀。外掛可離線使用，無需 AI 帳號。
-
-[English](README.md) · **[下載 0.1.0](https://github.com/CelloCello/note-charts/releases/download/0.1.0/note-charts-0.1.0.zip)** · [安裝](#安裝) · [動手試試](#動手試試) · [15 個範例](examples/gallery.md) · [用 AI 寫筆記](#用-ai-寫筆記)
 
 ![同一篇筆記，左邊是 Markdown 原文，右邊是 Obsidian 閱讀模式裡的折線圖與任務進度。](docs/screenshots/weekly-practice.zh-TW.png)
 

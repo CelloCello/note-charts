@@ -1,10 +1,32 @@
-# <img src="docs/listing/icon.png" width="40" height="40" align="middle" alt=""> Note Charts
+# Note Charts
+
+<p align="center">
+  <img src="docs/listing/icon.png" width="100" height="100" alt="Note Charts">
+</p>
+
+<p align="center">
+  <a href="https://github.com/CelloCello/note-charts/releases/download/0.1.0/note-charts-0.1.0.zip">Download 0.1.0</a> · <a href="#install">Install</a> · <a href="#try-it">Try it</a> · <a href="examples/gallery.en.md">15 examples</a> · <a href="#writing-with-ai">Writing with AI</a>
+</p>
+
+<p align="center">
+  English · <a href="README.zh-TW.md">繁體中文</a>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/CelloCello/note-charts?label=license&amp;labelColor=333333&amp;color=555555" alt="MIT license"></a>
+  <a href="https://github.com/CelloCello/note-charts/releases/latest"><img src="https://img.shields.io/github/v/release/CelloCello/note-charts?label=release&amp;labelColor=333333&amp;color=155249" alt="Latest stable release"></a>
+  <a href="https://github.com/CelloCello/note-charts/releases"><img src="https://img.shields.io/github/downloads/CelloCello/note-charts/total?label=GitHub%20downloads&amp;labelColor=333333&amp;color=555555" alt="Total GitHub release asset downloads"></a>
+  <a href="https://github.com/CelloCello/note-charts/stargazers"><img src="https://img.shields.io/github/stars/CelloCello/note-charts?label=stars&amp;labelColor=333333&amp;color=555555&amp;style=flat" alt="GitHub stars"></a>
+  <a href="https://github.com/CelloCello/note-charts/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/CelloCello/note-charts/ci.yml?branch=main&amp;label=CI&amp;labelColor=333333" alt="CI status on main"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/Obsidian-%E2%89%A5%201.15.0-555555?style=flat&amp;labelColor=333333" alt="Requires Obsidian 1.15.0 or later"></a>
+  <a href="#mobile-preview"><img src="https://img.shields.io/badge/platform-desktop%20%7C%20mobile-555555?style=flat&amp;labelColor=333333" alt="Desktop and mobile"></a>
+</p>
+
+---
 
 **Write the table once. See the trend as you read.** In Obsidian, put a Markdown table in a `[!line-chart]` callout to plot it. Put a checklist in `[!progress]` and watch the bar update as you check off tasks.
 
 Your data stays in the note. Disable the plugin and the same table and checklist are still readable. Everything works offline, with no AI account required.
-
-[繁體中文](README.zh-TW.md) · **[Download 0.1.0](https://github.com/CelloCello/note-charts/releases/download/0.1.0/note-charts-0.1.0.zip)** · [Install](#install) · [Try it](#try-it) · [15 examples](examples/gallery.en.md) · [Writing with AI](#writing-with-ai)
 
 ![The same Obsidian note in Source mode and Reading view, with a table rendered as a line chart and a checklist as a progress bar.](docs/screenshots/en/weekly-practice.png)
 
